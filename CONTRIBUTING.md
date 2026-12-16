@@ -14,3 +14,5 @@ Use Node.js 22 and Python 3. Build-time bundling needs an esbuild executable; th
 4. Run the checks in [Testing](docs/TESTING.md). Exercise the changed component at narrow and wide widths, with keyboard and reduced motion as well as a mouse. Include a compact reproduction or a screenshot if it helps review.
 
 Use original or redistributable media, and preserve any license notices. Never include API keys, auth headers, real customer data, or npm tokens in sample configuration.
+
+For Arcflow maintenance, keep one changed file per commit. Use a topic branch when a group of dependent changes needs to land together; verify the combined state before updating the default branch. Do not rewrite published history or replace released artifacts.
