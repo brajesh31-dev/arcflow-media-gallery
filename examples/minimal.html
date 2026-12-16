@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcflow: minimal integration</title>
+<style>body{margin:0;padding:1.25rem;font:1rem/1.5 system-ui;color:#211832;background:#f5f3f8}main{max-width:52rem;margin:auto}arcflow-gallery{--arc-height:clamp(280px,56vw,470px);margin-block:1rem;border:1px solid #dcd4e8;border-radius:1rem;overflow:hidden}output{display:block;min-height:2rem}a{color:#4b3285}</style>
+</head>
+<body><main>
+<h1>Use Arcflow with local media</h1>
+<p>Drag across the strip or focus a frame and use the arrow keys. Select a frame to open it. The current title below follows the gallery selection.</p>
+<arcflow-gallery aria-label="Three example photographs"></arcflow-gallery>
+<output aria-live="polite">Selected: Glass in sunlight</output>
+<p><a href="../collection.html">Back to the collection</a></p>
+<script type="module">
+import '../arcflow-gallery/standalone.mjs';
+const gallery=document.querySelector('arcflow-gallery');
+const output=document.querySelector('output');
+gallery.items=[
+ {id:'glass',src:'../assets/tall-caustic.webp',title:'Glass in sunlight',alt:'Daylight refracts through sculpted glass.'},
+ {id:'clearing',src:'../assets/tall-clearing.webp',title:'The clearing',alt:'A figure in a pale scarf looks up at the sky.'},
+ {id:'weather',src:'../assets/tall-weather.webp',title:'Weather study',alt:'A figure in a red jacket holds a small flower.'}
+];
+gallery.addEventListener('arcflowchange',(event)=>{output.value='Selected: '+event.detail.item.title});
+</script>
+</main></body></html>
