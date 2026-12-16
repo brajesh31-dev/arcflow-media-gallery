@@ -7,3 +7,7 @@
 - [Flagship intro](arcflow-gallery/intro.mjs): Orbital opening, stack and ribbon reveal.
 - [Collection registry](collection.js): Each root component's mount function and playground card.
 - [Demo data](demo-data.js): Original on-device photos and silent clips.
+
+- [Integration](docs/INTEGRATION.md): Browser lifecycle, selection events and media data.
+- [Distribution](docs/DISTRIBUTION.md): Pinned single-component installs and source starter.
+- [Type declarations](types/arcflow.d.ts): Gallery element, media and lifecycle contracts.
