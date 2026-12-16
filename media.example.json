@@ -1,0 +1,5 @@
+[
+  {"id":"outpost","title":"Outpost at first light","category":"Structures","src":"./assets/outpost.webp","alt":"A red doorway in a concrete weather station amid snow."},
+  {"id":"last-ascent","title":"Last ascent","category":"Transit","src":"./assets/ascent.webp","alt":"A red cable car suspended in a misty valley."},
+  {"id":"blue-hour","title":"A room for blue hour","type":"video","src":"./assets/blue-hour.mp4","poster":"./assets/cabin.webp","alt":"A silent motion study of a cabin in snowy twilight."}
+]

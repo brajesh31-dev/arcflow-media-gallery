@@ -1,0 +1,2 @@
+import {rail} from './rail.js';
+export const mount=(host,items)=>rail(host,items,{name:'Lumina Parallax',ambient:true,css:':host{background:#dcece4}.stage{--w:39%;--h:77%;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.card{--r:24px;box-shadow:0 16px 45px #537f6955}',layout(d,{w}){const a=Math.abs(d);return {transform:'translateX('+d*w*.423+'px) scale('+Math.max(.73,1-a*.09)+')',opacity:a<2.6?1:0,inner:'translateX('+Math.max(-12,Math.min(12,-d*10))+'%) scale(1.29)'}}});

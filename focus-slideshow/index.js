@@ -1,0 +1,2 @@
+import {rail} from './rail.js';
+export const mount=(host,items)=>rail(host,items,{name:'Focus Slideshow',video:true,css:':host{background:#f9f5e9}.stage{--w:54%;--h:90%;background:#c6d2c8}.card{--r:0px;box-shadow:none}.card[aria-current=true] span{opacity:1;font:clamp(14px,2vw,24px)/1.2 Georgia,serif;padding:8px 12px;left:12px;bottom:12px}',layout(d,{w}){const a=Math.abs(d);return {transform:'translateX('+d*w*.51+'px) scale('+Math.max(.58,1-a*.28)+')',opacity:a<2?1:0,filter:'brightness('+Math.max(.65,1-a*.20)+')'}}});

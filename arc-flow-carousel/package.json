@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/arcflow-arc-flow-carousel",
+  "version": "1.0.0",
+  "description": "Arc Flow Carousel media component for Arcflow.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./standalone.mjs",
+  "module": "./standalone.mjs",
+  "exports": {
+    ".": "./standalone.mjs"
+  },
+  "files": [
+    "standalone.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/arcflow-media-gallery.git",
+    "directory": "arc-flow-carousel"
+  }
+}

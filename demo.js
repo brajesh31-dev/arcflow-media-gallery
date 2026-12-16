@@ -1,0 +1,10 @@
+import './arcflow-gallery/index.js';
+import {campaignItems} from './demo-data.js';
+const root=document.querySelector('arcflow-gallery');
+root.setAttribute('aria-label','Refraction Studies media collection');
+const options=new URLSearchParams(location.search);
+if(!options.has('no-flow'))root.setAttribute('flow','');
+root.setAttribute('inline-video','');
+root.items=campaignItems;
+root.selectedIndex=4;
+if(!options.has('no-intro'))root.playIntro();

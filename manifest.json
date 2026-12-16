@@ -1,0 +1,7 @@
+{
+  "name": "arcflow-media-gallery",
+  "collection": "Moving Frames",
+  "flagship": ["arcflow-gallery"],
+  "first": ["folio-slider", "flowing-gallery", "coverflow-slideshow", "motion-carousel"],
+  "second": ["orbit-gallery", "scale-carousel", "glass-carousel", "liquid-carousel", "media-carousel", "stamp-scrapbook", "arc-flow-carousel", "image-corridor", "orbit-carousel", "stack-flow-carousel", "slider-studio", "lumina-parallax", "focus-slideshow", "waveflow-carousel"]
+}
