@@ -1,0 +1,46 @@
+name: Arcflow Browser
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install temporary browser test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/arcflow-browser" --no-audit --no-fund --ignore-scripts playwright@1.66.0
+          "$RUNNER_TEMP/arcflow-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exercise all live cards, inputs and clipboard tools
+        env:
+          ARCFLOW_BASE: http://127.0.0.1:8765/
+          ARCFLOW_SHOTS: /tmp/arcflow-evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$ARCFLOW_SHOTS"
+          python3 -m http.server 8765 --bind 127.0.0.1 >"$ARCFLOW_SHOTS/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for try in {1..15}; do
+            curl -fsS "$ARCFLOW_BASE" -o /dev/null && break
+            sleep 1
+          done
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/arcflow-browser/node_modules/playwright" node test/browser.cjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: arcflow-browser-evidence
+          path: /tmp/arcflow-evidence/
+          retention-days: 14
