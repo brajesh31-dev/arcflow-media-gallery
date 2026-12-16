@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and showcases
+    url: https://github.com/brajesh31-dev/arcflow-media-gallery/discussions
+    about: Share a demo or ask about integration.
+  - name: Private vulnerability reporting
+    url: https://github.com/brajesh31-dev/arcflow-media-gallery/security
+    about: Do not put security reports, tokens, or private data in public issues.
