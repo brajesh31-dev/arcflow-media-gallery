@@ -6,6 +6,8 @@ Start with the [live collection](https://brajesh31-dev.github.io/arcflow-media-g
 |---|---|
 | [Architecture](ARCHITECTURE.md) | Component boundaries, shared media data, rendering and registry generation |
 | [Accessibility](ACCESSIBILITY.md) | Keyboard and pointer interaction, autoplay limits and reduced motion |
+| [Integration](INTEGRATION.md) | Browser, application state, frameworks and TypeScript |
+| [Distribution](DISTRIBUTION.md) | Template, GitHub Packages, shadcn, CDN and releases |
 | [Testing](TESTING.md) | Unit, browser, archive and registry checks |
 | [Releasing](RELEASING.md) | Versioning, checksums, package publication and Pages acceptance |
 | [Contributing](../CONTRIBUTING.md) | Local setup, evidence and contribution process |
