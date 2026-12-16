@@ -1,0 +1,38 @@
+name: Arcflow GitHub Packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/github-packages.yml'
+      - 'packages/index.json'
+      - 'packages/*.tgz'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: arcflow-gh-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'brajesh31-dev/arcflow-media-gallery' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@brajesh31-dev'
+      - name: Verify local engine and archive checksums
+        run: node --test test/engine.test.mjs && (cd packages && sha256sum -c SHA256SUMS)
+      - name: Publish each audited component and verify name-only installation
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/publish-github-packages.py

@@ -1,0 +1,349 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "arcflow-media-gallery",
+  "homepage": "https://brajesh31-dev.github.io/arcflow-media-gallery/",
+  "items": [
+    {
+      "name": "arcflow-gallery",
+      "type": "registry:item",
+      "title": "Arcflow Media Gallery",
+      "description": "An uninterrupted film ribbon clipped by a mirrored arc.",
+      "files": [
+        {
+          "path": "arcflow-gallery/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/arcflow-gallery/standalone.mjs"
+        },
+        {
+          "path": "arcflow-gallery/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/arcflow-gallery/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "folio-slider",
+      "type": "registry:item",
+      "title": "Folio Slider",
+      "description": "An expanding editorial panel with neighboring previews.",
+      "files": [
+        {
+          "path": "folio-slider/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/folio-slider/standalone.mjs"
+        },
+        {
+          "path": "folio-slider/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/folio-slider/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "flowing-gallery",
+      "type": "registry:item",
+      "title": "Flowing Gallery",
+      "description": "An uninterrupted horizontal flow of media.",
+      "files": [
+        {
+          "path": "flowing-gallery/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/flowing-gallery/standalone.mjs"
+        },
+        {
+          "path": "flowing-gallery/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/flowing-gallery/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "coverflow-slideshow",
+      "type": "registry:item",
+      "title": "Coverflow Slideshow",
+      "description": "A front-facing slide framed by angled neighbors.",
+      "files": [
+        {
+          "path": "coverflow-slideshow/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/coverflow-slideshow/standalone.mjs"
+        },
+        {
+          "path": "coverflow-slideshow/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/coverflow-slideshow/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "motion-carousel",
+      "type": "registry:item",
+      "title": "Motion Carousel",
+      "description": "Media navigation with a distinct animated reveal.",
+      "files": [
+        {
+          "path": "motion-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/motion-carousel/standalone.mjs"
+        },
+        {
+          "path": "motion-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/motion-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "orbit-gallery",
+      "type": "registry:item",
+      "title": "Orbit Gallery",
+      "description": "A spatial gallery arranged around a movable orbit.",
+      "files": [
+        {
+          "path": "orbit-gallery/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/orbit-gallery/standalone.mjs"
+        },
+        {
+          "path": "orbit-gallery/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/orbit-gallery/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "scale-carousel",
+      "type": "registry:item",
+      "title": "3D Scale Carousel",
+      "description": "Image scale and depth change as the selection moves.",
+      "files": [
+        {
+          "path": "scale-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/scale-carousel/standalone.mjs"
+        },
+        {
+          "path": "scale-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/scale-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "glass-carousel",
+      "type": "registry:item",
+      "title": "Glass Carousel",
+      "description": "A faceted glass-like photograph orb.",
+      "files": [
+        {
+          "path": "glass-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/glass-carousel/standalone.mjs"
+        },
+        {
+          "path": "glass-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/glass-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "liquid-carousel",
+      "type": "registry:item",
+      "title": "Liquid Carousel",
+      "description": "An image transition guided by a moving liquid lens.",
+      "files": [
+        {
+          "path": "liquid-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/liquid-carousel/standalone.mjs"
+        },
+        {
+          "path": "liquid-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/liquid-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "media-carousel",
+      "type": "registry:item",
+      "title": "Media Carousel",
+      "description": "A media viewer with image and video thumbnails.",
+      "files": [
+        {
+          "path": "media-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/media-carousel/standalone.mjs"
+        },
+        {
+          "path": "media-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/media-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "stamp-scrapbook",
+      "type": "registry:item",
+      "title": "Stamp Scrapbook",
+      "description": "A draggable set of floating photographic postcards.",
+      "files": [
+        {
+          "path": "stamp-scrapbook/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/stamp-scrapbook/standalone.mjs"
+        },
+        {
+          "path": "stamp-scrapbook/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/stamp-scrapbook/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "arc-flow-carousel",
+      "type": "registry:item",
+      "title": "Arc Flow Carousel",
+      "description": "Independent cards fan out along a curved track.",
+      "files": [
+        {
+          "path": "arc-flow-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/arc-flow-carousel/standalone.mjs"
+        },
+        {
+          "path": "arc-flow-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/arc-flow-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "image-corridor",
+      "type": "registry:item",
+      "title": "Image Corridor",
+      "description": "An animated corridor through layers of photographs.",
+      "files": [
+        {
+          "path": "image-corridor/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/image-corridor/standalone.mjs"
+        },
+        {
+          "path": "image-corridor/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/image-corridor/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "orbit-carousel",
+      "type": "registry:item",
+      "title": "Orbit Carousel",
+      "description": "A perspective ring that brings one slide forward.",
+      "files": [
+        {
+          "path": "orbit-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/orbit-carousel/standalone.mjs"
+        },
+        {
+          "path": "orbit-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/orbit-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "stack-flow-carousel",
+      "type": "registry:item",
+      "title": "Stack Flow Carousel",
+      "description": "A deck that cycles through layered depth.",
+      "files": [
+        {
+          "path": "stack-flow-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/stack-flow-carousel/standalone.mjs"
+        },
+        {
+          "path": "stack-flow-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/stack-flow-carousel/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "slider-studio",
+      "type": "registry:item",
+      "title": "Slider Studio",
+      "description": "One media set, seven motion treatments.",
+      "files": [
+        {
+          "path": "slider-studio/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/slider-studio/standalone.mjs"
+        },
+        {
+          "path": "slider-studio/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/slider-studio/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "lumina-parallax",
+      "type": "registry:item",
+      "title": "Lumina Parallax",
+      "description": "An atmospheric frame with separate inner image movement.",
+      "files": [
+        {
+          "path": "lumina-parallax/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/lumina-parallax/standalone.mjs"
+        },
+        {
+          "path": "lumina-parallax/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/lumina-parallax/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "focus-slideshow",
+      "type": "registry:item",
+      "title": "Focus Slideshow",
+      "description": "One dominant image with the caption inside the frame.",
+      "files": [
+        {
+          "path": "focus-slideshow/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/focus-slideshow/standalone.mjs"
+        },
+        {
+          "path": "focus-slideshow/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/focus-slideshow/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "waveflow-carousel",
+      "type": "registry:item",
+      "title": "Waveflow Carousel",
+      "description": "Two photograph ribbons traveling in opposing waves.",
+      "files": [
+        {
+          "path": "waveflow-carousel/standalone.mjs",
+          "type": "registry:file",
+          "target": "~/public/arcflow/waveflow-carousel/standalone.mjs"
+        },
+        {
+          "path": "waveflow-carousel/LICENSE",
+          "type": "registry:file",
+          "target": "~/public/arcflow/waveflow-carousel/LICENSE"
+        }
+      ]
+    }
+  ]
+}

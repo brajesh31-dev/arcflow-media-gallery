@@ -22,7 +22,7 @@ The collection stops at the second level and deduplicates repeated entries. The 
 
 ## Use the components in another site
  
-See [individual npm install commands](INSTALL.md). Every package contains one independent module, not the entire collection.
+Use the [individual GitHub Packages and shadcn install commands](INSTALL.md). Each command installs one independent module, not the entire collection. The [live collection](https://brajesh31-dev.github.io/arcflow-media-gallery/collection.html) hosts the same components on separate rows.
 
 Each root component folder contains readable source and a **standalone.mjs** ESM bundle. The latter has no dependencies on the other folders. Copy the bundle into a module-capable site and supply your media collection. The sibling components export `mount(host, items)`; attach the host to the document first. Their return values support cleanup as documented by each module. The flagship bundle registers `<arcflow-gallery>` instead.
 

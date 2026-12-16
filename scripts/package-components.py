@@ -32,10 +32,4 @@ with ThreadPoolExecutor(max_workers=6) as p:
     entries=list(p.map(make,folders))
 (out/'index.json').write_text(json.dumps({'version':version,'packages':entries},indent=2)+'\n')
 (out/'SHA256SUMS').write_text(''.join(f"{e['sha256']}  {e['archive']}\n" for e in entries))
-labels={
-'arcflow-gallery':'Arcflow Media Gallery','folio-slider':'Folio Slider','flowing-gallery':'Flowing Gallery','coverflow-slideshow':'Coverflow Slideshow','motion-carousel':'Motion Carousel','orbit-gallery':'Orbit Gallery','scale-carousel':'3D Scale Carousel','glass-carousel':'Glass Carousel','liquid-carousel':'Liquid Carousel','media-carousel':'Media Carousel','stamp-scrapbook':'Stamp Scrapbook','arc-flow-carousel':'Arc Flow Carousel','image-corridor':'Image Corridor','orbit-carousel':'Orbit Carousel','stack-flow-carousel':'Stack Flow Carousel','slider-studio':'Slider Studio','lumina-parallax':'Lumina Parallax','focus-slideshow':'Focus Slideshow','waveflow-carousel':'Waveflow Carousel'}
-base='https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/'
-lines=['# Install a single Arcflow component','','Each command installs exactly one dependency-free package using npm and a public, versioned GitHub archive. These are not npmjs.com registry packages. Archive hashes are published in [SHA256SUMS](packages/SHA256SUMS).','']
-for e in entries:
-    lines += [f"## {labels[e['component']]}","",'\x60\x60\x60sh',"npm install "+base+e['archive'],'\x60\x60\x60',"",f"Package import: \x60{e['package']}\x60.",'']
-(root/'INSTALL.md').write_text('\n'.join(lines))
+subprocess.run(['python3',str(root/'scripts/write-install-guide.py')],cwd=root,check=True)
