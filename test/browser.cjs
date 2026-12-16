@@ -80,6 +80,34 @@ try{
  for(const [group,count] of [['first',4],['second',14],['flagship',1],['all',19]]){
    await lib.locator('button[data-filter='+group+']').click();assert.equal(await lib.locator('#studies article:visible').count(),count);
  }
+ const commands=await cards.locator('.cmd-line input').evaluateAll(items=>items.map(x=>x.value));
+ assert.equal(commands.length,19);
+ assert.equal(new Set(commands).size,19);
+ assert.equal(commands[0],'npm install @brajesh31-dev/arcflow-gallery@1.1.0');
+ for(const card of await cards.all()){
+  assert.equal(await card.locator('.card-tools button').count(),4);
+  assert.equal(await card.locator('.card-tools a').count(),1);
+ }
+ const cardP=await browser.newPage({viewport:{width:1400,height:1040}});
+ if(base) await cardP.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
+ guard(cardP);
+ await cardP.goto(url('collection.html','Arcflow-Collection.html'),{waitUntil:'domcontentloaded'});
+ const flagshipCard=cardP.locator('#studies article').first();
+ await flagshipCard.locator('arcflow-gallery .stage[data-intro]').waitFor();
+ await flagshipCard.locator('arcflow-gallery .stage[data-intro]').waitFor({state:'hidden'});
+ const drift=()=>flagshipCard.locator('arcflow-gallery .card[aria-current=true]').first().evaluate(x=>x.getBoundingClientRect().left);
+ const start=await drift();await cardP.waitForTimeout(380);assert.ok((await drift())<start-1,'flagship live card advances without button');
+ if(process.env.ARCFLOW_SHOTS)await flagshipCard.screenshot({path:path.join(process.env.ARCFLOW_SHOTS,'Arcflow-Full-Width-Card.png')});
+ if(base){
+  await flagshipCard.getByRole('button',{name:'Copy npm for Arcflow Media Gallery'}).click();
+  assert.equal(await cardP.evaluate(()=>navigator.clipboard.readText()),commands[0]);
+  await flagshipCard.getByRole('button',{name:'Copy HTML for Arcflow Media Gallery'}).click();
+  assert.match(await cardP.evaluate(()=>navigator.clipboard.readText()),/<arcflow-gallery/);
+  await flagshipCard.getByRole('button',{name:'Copy shadcn for Arcflow Media Gallery'}).click();
+  assert.match(await cardP.evaluate(()=>navigator.clipboard.readText()),/r\/arcflow-gallery.json/);
+  await flagshipCard.getByRole('button',{name:'Copy AI prompt for Arcflow Media Gallery'}).click();
+  assert.match(await cardP.evaluate(()=>navigator.clipboard.readText()),/@brajesh31-dev\/arcflow-gallery@1.1.0/);
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS: opening phases, viewport matching, reduced motion, mouse/touch/keyboard, dialog/video/audio, all 19 mounts, tier filters.');
 }finally{await browser.close()}

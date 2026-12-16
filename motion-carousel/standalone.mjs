@@ -133,6 +133,52 @@ function tiles(items, stage, fn) {
     return b;
   });
 }
+function demoMotion(stage, advance, { button, interval = 4300, allowed = () => true } = {}) {
+  const doc = stage.ownerDocument, win = doc.defaultView;
+  const preference = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = false, enabled = true, id, hold = 0;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    reset();
+  }, { threshold: 0.18 });
+  const guard = () => inView && enabled && !preference.matches && !doc.hidden;
+  const label = () => {
+    if (button) {
+      button.textContent = enabled ? "Pause motion" : "Resume motion";
+      button.hidden = preference.matches;
+      button.setAttribute("aria-label", button.textContent);
+    }
+  };
+  const reset = () => {
+    clearInterval(id);
+    id = void 0;
+    label();
+    if (guard()) id = setInterval(() => {
+      if (guard() && performance.now() > hold && !stage.matches(":hover,:focus-within") && allowed()) advance(1);
+    }, interval);
+  };
+  const toggle = () => {
+    enabled = !enabled;
+    reset();
+  };
+  const pauseBriefly = () => {
+    hold = performance.now() + interval;
+  };
+  stage.addEventListener("pointerdown", pauseBriefly);
+  button?.addEventListener("click", toggle);
+  doc.addEventListener("visibilitychange", reset);
+  preference.addEventListener("change", reset);
+  label();
+  observer.observe(stage);
+  return () => {
+    clearInterval(id);
+    observer.disconnect();
+    doc.removeEventListener("visibilitychange", reset);
+    preference.removeEventListener("change", reset);
+    stage.removeEventListener("pointerdown", pauseBriefly);
+    button?.removeEventListener("click", toggle);
+  };
+}
 
 // folio-slider/plane.js
 function plane(host, items, spec) {
@@ -165,7 +211,7 @@ function plane(host, items, spec) {
       b.setAttribute("aria-current", String(i === cur));
     });
   };
-  let timer;
+  let stop;
   const drag = gestures(stage, (n) => update(cur + n), { move: (d) => {
     stage.classList.add("dragging");
     travel = d;
@@ -187,23 +233,15 @@ function plane(host, items, spec) {
   play.textContent = "Play";
   play.setAttribute("aria-label", "Auto advance");
   if (spec.autoplay) {
-    let on = false;
     shell.querySelector(".nav").prepend(play);
-    play.addEventListener("click", () => {
-      on = !on;
-      play.textContent = on ? "Stop" : "Play";
-      clearInterval(timer);
-      if (on) timer = setInterval(() => {
-        if (!stage.matches(":hover,:focus-within") && !shell.querySelector("dialog")) update(cur + 1);
-      }, 2800);
-    });
+    stop = demoMotion(stage, () => update(cur + 1), { button: play, allowed: () => count > 1 && !shell.querySelector("dialog") });
   }
   const ro = new ResizeObserver(() => update(cur));
   ro.observe(stage);
   update(0);
   return () => {
     ro.disconnect();
-    clearInterval(timer);
+    stop?.();
     destroy();
   };
 }

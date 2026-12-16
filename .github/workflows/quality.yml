@@ -1,0 +1,98 @@
+name: Arcflow Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Test engine and check standalone JavaScript syntax
+        run: |
+          node --test test/engine.test.mjs
+          for file in */standalone.mjs; do node --check "$file" || exit; done
+      - name: Check archive hashes
+        run: cd packages && sha256sum -c SHA256SUMS
+      - name: Verify package and registry parity
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          from pathlib import Path
+          import tarfile
+
+          def read(path):
+              return json.loads(Path(path).read_text())
+
+          manifest = read("manifest.json")
+          groups = [manifest[key] for key in ("flagship", "first", "second")]
+          assert [len(group) for group in groups] == [1, 4, 14], "Unexpected inventory scope"
+          slugs = [slug for group in groups for slug in group]
+          assert len(set(slugs)) == 19, "Duplicate component"
+          assert {p.stem for p in Path("r").glob("*.json")} == set(slugs), "Hosted item mismatch"
+
+          registry = read("registry.json")["items"]
+          index = read("packages/index.json")
+          package_rows = index["packages"]
+          assert [item["name"] for item in registry] == slugs, "Registry inventory/order mismatch"
+          assert [row["component"] for row in package_rows] == slugs, "Package inventory/order mismatch"
+          assert len({row["package"] for row in package_rows}) == len(slugs)
+          all_archives = {row["archive"] for row in package_rows}
+          for legacy in Path("packages").glob("index-v*.json"):
+              for row in read(legacy)["packages"]:
+                  archived = Path("packages") / row["archive"]
+                  assert hashlib.sha256(archived.read_bytes()).hexdigest() == row["sha256"], row["archive"]
+                  all_archives.add(row["archive"])
+          assert {p.name for p in Path("packages").glob("*.tgz")} == all_archives, "Orphan or missing tarball"
+
+          expected_files = {"standalone.mjs", "LICENSE"}
+          for slug, item, row in zip(slugs, registry, package_rows):
+              hosted = read(f"r/{slug}.json")
+              assert hosted["name"] == slug
+              for key in ("title", "description", "type"):
+                  assert hosted[key] == item[key], (slug, key)
+              assert {Path(f["path"]).name for f in item["files"]} == expected_files, slug
+              assert len(item["files"]) == len(hosted["files"]) == len(expected_files), slug
+              for info, packed in zip(item["files"], hosted["files"]):
+                  assert {k: v for k, v in packed.items() if k != "content"} == info, slug
+                  path = Path(info["path"])
+                  assert path.parent == Path(slug), (slug, path)
+                  assert path.read_text() == packed["content"], (slug, path)
+                  assert info["target"] == f"~/public/arcflow/{slug}/{path.name}", (slug, path)
+
+              tarball = Path("packages") / row["archive"]
+              raw = tarball.read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == row["sha256"], slug
+              integrity = "sha512-" + base64.b64encode(hashlib.sha512(raw).digest()).decode()
+              assert integrity == row["integrity"], slug
+              with tarfile.open(tarball, "r:gz") as package:
+                  names = {"package/" + name for name in (
+                      "standalone.mjs", "LICENSE", "README.md", "package.json"
+                  )}
+                  members = package.getmembers()
+                  assert {m.name for m in members} == names and len(members) == len(names), slug
+                  assert all(member.isfile() for member in members), slug
+                  for basename in ("standalone.mjs", "LICENSE", "README.md", "package.json"):
+                      expected = (Path(slug) / basename).read_bytes()
+                      assert package.extractfile("package/" + basename).read() == expected, (slug, basename)
+                  metadata = json.loads(package.extractfile("package/package.json").read())
+                  assert metadata["name"] == row["package"] and metadata["version"] == index["version"], slug
+                  assert metadata["exports"]["."] == "./standalone.mjs"
+                  assert not (metadata.get("dependencies") or metadata.get("optionalDependencies")
+                              or metadata.get("peerDependencies")), slug
+          print(f"Verified {len(slugs)} matching standalone packages and registries.")
+          PY

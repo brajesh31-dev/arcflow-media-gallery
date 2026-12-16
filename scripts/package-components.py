@@ -7,7 +7,7 @@ manifest=json.loads((root/'manifest.json').read_text())
 folders=manifest['flagship']+manifest['first']+manifest['second']
 out=root/'packages';out.mkdir(exist_ok=True)
 scope='@brajesh31-dev'
-version='1.0.0'
+version='1.1.0'
 def make(slug):
     folder=root/slug
     name=slug if slug=='arcflow-gallery' else f'arcflow-{slug}'

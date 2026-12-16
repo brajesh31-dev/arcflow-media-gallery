@@ -132,6 +132,52 @@ function tiles(items, stage, fn) {
     return b;
   });
 }
+function demoMotion(stage, advance, { button, interval = 4300, allowed = () => true } = {}) {
+  const doc = stage.ownerDocument, win = doc.defaultView;
+  const preference = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = false, enabled = true, id, hold = 0;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    reset();
+  }, { threshold: 0.18 });
+  const guard = () => inView && enabled && !preference.matches && !doc.hidden;
+  const label = () => {
+    if (button) {
+      button.textContent = enabled ? "Pause motion" : "Resume motion";
+      button.hidden = preference.matches;
+      button.setAttribute("aria-label", button.textContent);
+    }
+  };
+  const reset = () => {
+    clearInterval(id);
+    id = void 0;
+    label();
+    if (guard()) id = setInterval(() => {
+      if (guard() && performance.now() > hold && !stage.matches(":hover,:focus-within") && allowed()) advance(1);
+    }, interval);
+  };
+  const toggle = () => {
+    enabled = !enabled;
+    reset();
+  };
+  const pauseBriefly = () => {
+    hold = performance.now() + interval;
+  };
+  stage.addEventListener("pointerdown", pauseBriefly);
+  button?.addEventListener("click", toggle);
+  doc.addEventListener("visibilitychange", reset);
+  preference.addEventListener("change", reset);
+  label();
+  observer.observe(stage);
+  return () => {
+    clearInterval(id);
+    observer.disconnect();
+    doc.removeEventListener("visibilitychange", reset);
+    preference.removeEventListener("change", reset);
+    stage.removeEventListener("pointerdown", pauseBriefly);
+    button?.removeEventListener("click", toggle);
+  };
+}
 
 // orbit-gallery/index.js
 function mount(host, items = []) {
@@ -243,11 +289,19 @@ function mount(host, items = []) {
       b.tabIndex = i === current ? 0 : -1;
     });
   }
+  const pause = make("button");
+  pause.type = "button";
+  shell.querySelector(".nav").prepend(pause);
+  const stop = demoMotion(stage, () => {
+    current = mod(current + 1, items.length);
+    position();
+  }, { button: pause, allowed: () => !grid && items.length > 1 && !shell.querySelector("dialog") });
   const watch = new ResizeObserver(position);
   watch.observe(stage);
   position();
   return () => {
     watch.disconnect();
+    stop();
     destroy();
   };
 }

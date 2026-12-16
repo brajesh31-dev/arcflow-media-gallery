@@ -15,25 +15,25 @@ Set NODE_AUTH_TOKEN in your environment to a GitHub token with read:packages and
 
 | Component | Install command |
 |---|---|
-| Arcflow Media Gallery | `npm install @brajesh31-dev/arcflow-gallery@1.0.0` |
-| Folio Slider | `npm install @brajesh31-dev/arcflow-folio-slider@1.0.0` |
-| Flowing Gallery | `npm install @brajesh31-dev/arcflow-flowing-gallery@1.0.0` |
-| Coverflow Slideshow | `npm install @brajesh31-dev/arcflow-coverflow-slideshow@1.0.0` |
-| Motion Carousel | `npm install @brajesh31-dev/arcflow-motion-carousel@1.0.0` |
-| Orbit Gallery | `npm install @brajesh31-dev/arcflow-orbit-gallery@1.0.0` |
-| 3D Scale Carousel | `npm install @brajesh31-dev/arcflow-scale-carousel@1.0.0` |
-| Glass Carousel | `npm install @brajesh31-dev/arcflow-glass-carousel@1.0.0` |
-| Liquid Carousel | `npm install @brajesh31-dev/arcflow-liquid-carousel@1.0.0` |
-| Media Carousel | `npm install @brajesh31-dev/arcflow-media-carousel@1.0.0` |
-| Stamp Scrapbook | `npm install @brajesh31-dev/arcflow-stamp-scrapbook@1.0.0` |
-| Arc Flow Carousel | `npm install @brajesh31-dev/arcflow-arc-flow-carousel@1.0.0` |
-| Image Corridor | `npm install @brajesh31-dev/arcflow-image-corridor@1.0.0` |
-| Orbit Carousel | `npm install @brajesh31-dev/arcflow-orbit-carousel@1.0.0` |
-| Stack Flow Carousel | `npm install @brajesh31-dev/arcflow-stack-flow-carousel@1.0.0` |
-| Slider Studio | `npm install @brajesh31-dev/arcflow-slider-studio@1.0.0` |
-| Lumina Parallax | `npm install @brajesh31-dev/arcflow-lumina-parallax@1.0.0` |
-| Focus Slideshow | `npm install @brajesh31-dev/arcflow-focus-slideshow@1.0.0` |
-| Waveflow Carousel | `npm install @brajesh31-dev/arcflow-waveflow-carousel@1.0.0` |
+| Arcflow Media Gallery | `npm install @brajesh31-dev/arcflow-gallery@1.1.0` |
+| Folio Slider | `npm install @brajesh31-dev/arcflow-folio-slider@1.1.0` |
+| Flowing Gallery | `npm install @brajesh31-dev/arcflow-flowing-gallery@1.1.0` |
+| Coverflow Slideshow | `npm install @brajesh31-dev/arcflow-coverflow-slideshow@1.1.0` |
+| Motion Carousel | `npm install @brajesh31-dev/arcflow-motion-carousel@1.1.0` |
+| Orbit Gallery | `npm install @brajesh31-dev/arcflow-orbit-gallery@1.1.0` |
+| 3D Scale Carousel | `npm install @brajesh31-dev/arcflow-scale-carousel@1.1.0` |
+| Glass Carousel | `npm install @brajesh31-dev/arcflow-glass-carousel@1.1.0` |
+| Liquid Carousel | `npm install @brajesh31-dev/arcflow-liquid-carousel@1.1.0` |
+| Media Carousel | `npm install @brajesh31-dev/arcflow-media-carousel@1.1.0` |
+| Stamp Scrapbook | `npm install @brajesh31-dev/arcflow-stamp-scrapbook@1.1.0` |
+| Arc Flow Carousel | `npm install @brajesh31-dev/arcflow-arc-flow-carousel@1.1.0` |
+| Image Corridor | `npm install @brajesh31-dev/arcflow-image-corridor@1.1.0` |
+| Orbit Carousel | `npm install @brajesh31-dev/arcflow-orbit-carousel@1.1.0` |
+| Stack Flow Carousel | `npm install @brajesh31-dev/arcflow-stack-flow-carousel@1.1.0` |
+| Slider Studio | `npm install @brajesh31-dev/arcflow-slider-studio@1.1.0` |
+| Lumina Parallax | `npm install @brajesh31-dev/arcflow-lumina-parallax@1.1.0` |
+| Focus Slideshow | `npm install @brajesh31-dev/arcflow-focus-slideshow@1.1.0` |
+| Waveflow Carousel | `npm install @brajesh31-dev/arcflow-waveflow-carousel@1.1.0` |
 
 Import the installed package in browser code. The flagship registers the arcflow-gallery custom element; sibling packages each export their own mount(host, items).
 
@@ -69,22 +69,22 @@ The direct archives remain available as downloads; they are not the primary inst
 
 | Component | Archive |
 |---|---|
-| Arcflow Media Gallery | [brajesh31-dev-arcflow-gallery-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-gallery-1.0.0.tgz) |
-| Folio Slider | [brajesh31-dev-arcflow-folio-slider-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-folio-slider-1.0.0.tgz) |
-| Flowing Gallery | [brajesh31-dev-arcflow-flowing-gallery-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-flowing-gallery-1.0.0.tgz) |
-| Coverflow Slideshow | [brajesh31-dev-arcflow-coverflow-slideshow-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-coverflow-slideshow-1.0.0.tgz) |
-| Motion Carousel | [brajesh31-dev-arcflow-motion-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-motion-carousel-1.0.0.tgz) |
-| Orbit Gallery | [brajesh31-dev-arcflow-orbit-gallery-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-orbit-gallery-1.0.0.tgz) |
-| 3D Scale Carousel | [brajesh31-dev-arcflow-scale-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-scale-carousel-1.0.0.tgz) |
-| Glass Carousel | [brajesh31-dev-arcflow-glass-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-glass-carousel-1.0.0.tgz) |
-| Liquid Carousel | [brajesh31-dev-arcflow-liquid-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-liquid-carousel-1.0.0.tgz) |
-| Media Carousel | [brajesh31-dev-arcflow-media-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-media-carousel-1.0.0.tgz) |
-| Stamp Scrapbook | [brajesh31-dev-arcflow-stamp-scrapbook-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-stamp-scrapbook-1.0.0.tgz) |
-| Arc Flow Carousel | [brajesh31-dev-arcflow-arc-flow-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-arc-flow-carousel-1.0.0.tgz) |
-| Image Corridor | [brajesh31-dev-arcflow-image-corridor-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-image-corridor-1.0.0.tgz) |
-| Orbit Carousel | [brajesh31-dev-arcflow-orbit-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-orbit-carousel-1.0.0.tgz) |
-| Stack Flow Carousel | [brajesh31-dev-arcflow-stack-flow-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-stack-flow-carousel-1.0.0.tgz) |
-| Slider Studio | [brajesh31-dev-arcflow-slider-studio-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-slider-studio-1.0.0.tgz) |
-| Lumina Parallax | [brajesh31-dev-arcflow-lumina-parallax-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-lumina-parallax-1.0.0.tgz) |
-| Focus Slideshow | [brajesh31-dev-arcflow-focus-slideshow-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-focus-slideshow-1.0.0.tgz) |
-| Waveflow Carousel | [brajesh31-dev-arcflow-waveflow-carousel-1.0.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-waveflow-carousel-1.0.0.tgz) |
+| Arcflow Media Gallery | [brajesh31-dev-arcflow-gallery-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-gallery-1.1.0.tgz) |
+| Folio Slider | [brajesh31-dev-arcflow-folio-slider-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-folio-slider-1.1.0.tgz) |
+| Flowing Gallery | [brajesh31-dev-arcflow-flowing-gallery-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-flowing-gallery-1.1.0.tgz) |
+| Coverflow Slideshow | [brajesh31-dev-arcflow-coverflow-slideshow-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-coverflow-slideshow-1.1.0.tgz) |
+| Motion Carousel | [brajesh31-dev-arcflow-motion-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-motion-carousel-1.1.0.tgz) |
+| Orbit Gallery | [brajesh31-dev-arcflow-orbit-gallery-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-orbit-gallery-1.1.0.tgz) |
+| 3D Scale Carousel | [brajesh31-dev-arcflow-scale-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-scale-carousel-1.1.0.tgz) |
+| Glass Carousel | [brajesh31-dev-arcflow-glass-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-glass-carousel-1.1.0.tgz) |
+| Liquid Carousel | [brajesh31-dev-arcflow-liquid-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-liquid-carousel-1.1.0.tgz) |
+| Media Carousel | [brajesh31-dev-arcflow-media-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-media-carousel-1.1.0.tgz) |
+| Stamp Scrapbook | [brajesh31-dev-arcflow-stamp-scrapbook-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-stamp-scrapbook-1.1.0.tgz) |
+| Arc Flow Carousel | [brajesh31-dev-arcflow-arc-flow-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-arc-flow-carousel-1.1.0.tgz) |
+| Image Corridor | [brajesh31-dev-arcflow-image-corridor-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-image-corridor-1.1.0.tgz) |
+| Orbit Carousel | [brajesh31-dev-arcflow-orbit-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-orbit-carousel-1.1.0.tgz) |
+| Stack Flow Carousel | [brajesh31-dev-arcflow-stack-flow-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-stack-flow-carousel-1.1.0.tgz) |
+| Slider Studio | [brajesh31-dev-arcflow-slider-studio-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-slider-studio-1.1.0.tgz) |
+| Lumina Parallax | [brajesh31-dev-arcflow-lumina-parallax-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-lumina-parallax-1.1.0.tgz) |
+| Focus Slideshow | [brajesh31-dev-arcflow-focus-slideshow-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-focus-slideshow-1.1.0.tgz) |
+| Waveflow Carousel | [brajesh31-dev-arcflow-waveflow-carousel-1.1.0.tgz](https://raw.githubusercontent.com/brajesh31-dev/arcflow-media-gallery/main/packages/brajesh31-dev-arcflow-waveflow-carousel-1.1.0.tgz) |

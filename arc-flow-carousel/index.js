@@ -1,3 +1,4 @@
+import {demoMotion} from '../folio-slider/core.js';
 const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const mod=(x,n)=>((x%n)+n)%n;
 const photo=(x)=>{const img=el('img');img.alt=x.alt??x.title??'';img.draggable=false;if(x.poster||x.type!=='video')img.src=x.poster||x.src||'';return img};
@@ -35,5 +36,6 @@ export function mount(host,items){
  let prior=0,pt=0;
  swipe(stage,dx=>{const now=performance.now();if(!drag){drag=true;start=p;prior=dx;pt=now}fling=-(dx-prior)/Math.max(8,now-pt);prior=dx;pt=now;p=start-dx/Math.max(85,cards[0].offsetWidth*.72);paint()},dx=>{if(!drag)return;drag=false;last=performance.now();target=Math.round(p+(!reduce()&&last-pt<110?Math.max(-1.35,Math.min(1.35,fling*.9)):0));update()});
  let wheel=0;stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<9)return;e.preventDefault();if(performance.now()-wheel>180){wheel=performance.now();step(Math.sign(e.deltaX))}},{passive:false});
- const ro=new ResizeObserver(paint);ro.observe(stage);update();return ()=>{cancelAnimationFrame(raf);ro.disconnect();destroy()};
+ const ro=new ResizeObserver(paint);ro.observe(stage);update();const toggle=btn('Pause motion',()=>{});controls.append(toggle);const stop=demoMotion(stage,step,{button:toggle,allowed:()=>items.length>1});
+ return ()=>{cancelAnimationFrame(raf);ro.disconnect();stop();destroy()};
 }

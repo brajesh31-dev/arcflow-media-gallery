@@ -1,138 +1,138 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "packages": [
     {
       "component": "arcflow-gallery",
       "package": "@brajesh31-dev/arcflow-gallery",
-      "archive": "brajesh31-dev-arcflow-gallery-1.0.0.tgz",
-      "sha256": "96b18abb4821639d95aa3cc42b59d24d90c67a2b64762dab49eddb790d0b1f20",
-      "integrity": "sha512-y3MbjmWXVZKeCTRCEqRt+aYb4xBcTYQCrIkvPBtp5+flCJg6IeUuvodu5OOtNkCjhO/NNXIXaObHH/m7xgtrcA=="
+      "archive": "brajesh31-dev-arcflow-gallery-1.1.0.tgz",
+      "sha256": "62dcf3f07b1018143a57ee8dc3e4f371b685f26152cb8eae077d2beb81eb7b00",
+      "integrity": "sha512-XCTPZmE01HVqPQyw64u13fynDIiv38LcL6P7420+KCD7TwcmehO/nJq+JISrI+BWF+2Vao+C5pW/0+FGx79gbg=="
     },
     {
       "component": "folio-slider",
       "package": "@brajesh31-dev/arcflow-folio-slider",
-      "archive": "brajesh31-dev-arcflow-folio-slider-1.0.0.tgz",
-      "sha256": "defd97e435b5a60c86dc70c4074e921342cdd80a983d85cedc91e917ec47813f",
-      "integrity": "sha512-s6CYjWSw9axevA0ryLxW7oEBjmlyJoL+JnmrFtHWEJV7zM3yYiNFfmUpZeJ749x5PxmKVu1fKJo3wnwHPSmUxA=="
+      "archive": "brajesh31-dev-arcflow-folio-slider-1.1.0.tgz",
+      "sha256": "a3512601d0d0042a1148410778fb702febafccb3dcdf33d8d7c11209d6c5dcf8",
+      "integrity": "sha512-vdLa3HX4gAMXDv2lwag4FWU8IdCMhSFkZn2o5DKPYJ/StEYPJT177toq0VHBuH0iZ5mXC2r0qARpb3RDbK2+gw=="
     },
     {
       "component": "flowing-gallery",
       "package": "@brajesh31-dev/arcflow-flowing-gallery",
-      "archive": "brajesh31-dev-arcflow-flowing-gallery-1.0.0.tgz",
-      "sha256": "89f8a07e8c7f27035b9486465fde2a1c7c06b33774fcae1f6b9a2a966802f307",
-      "integrity": "sha512-giqynnQngNdduDndOxt+i4axj7eIrzzvlOURZ1QnNSOawSPXDAkUYiiyuZ9GHyrEYID/FPGBYk6oOrwIP+jttA=="
+      "archive": "brajesh31-dev-arcflow-flowing-gallery-1.1.0.tgz",
+      "sha256": "cc257d59622e525ce7c417c0d5fc00a0484c6414277c0b45303616a99991f44b",
+      "integrity": "sha512-KZ4pxSuiLwteizxoXW6/5E+lNGZffTFLcP3scxAkCiee1syAG6L2qbyjhXMyAE86bbU7xJIYOgzF5xTBH794+g=="
     },
     {
       "component": "coverflow-slideshow",
       "package": "@brajesh31-dev/arcflow-coverflow-slideshow",
-      "archive": "brajesh31-dev-arcflow-coverflow-slideshow-1.0.0.tgz",
-      "sha256": "7bab03d8cfa0a62394b207a05221ed7ba799c0e86b4719497349603cdef51e7c",
-      "integrity": "sha512-iCcH6aXJZ/sbgVsYmLUDpjAPSs0Rl3EIir9ppMXruwPc7dtOtpFKopYYWLwwnHnVjUIT1CFhqv/OECGmPSLDGA=="
+      "archive": "brajesh31-dev-arcflow-coverflow-slideshow-1.1.0.tgz",
+      "sha256": "673e5e97742e880474806b608ee7fd7837d508e38a52865107a103a5c789504c",
+      "integrity": "sha512-RkjBmQZlcBcwugV7ax1NkRYRX51ICs4ludacDd3sJkvnuYuStb0KuIU9sMMV+mtugx853B7Bq/j+NJpsF0rPfg=="
     },
     {
       "component": "motion-carousel",
       "package": "@brajesh31-dev/arcflow-motion-carousel",
-      "archive": "brajesh31-dev-arcflow-motion-carousel-1.0.0.tgz",
-      "sha256": "46b07f57ad095ad6307f377b0c222ce51cd4a0edca683d255e2ca7fd2ef40cd7",
-      "integrity": "sha512-U4Feny/RSQFahtjM/BgZ3vtickVlCVv4g7zOxiQPprpPngvCKCdnbnf0ZdHtsQVtmGWpiwptP+/IMwuH5kyEpw=="
+      "archive": "brajesh31-dev-arcflow-motion-carousel-1.1.0.tgz",
+      "sha256": "f483186b327d16cc1566b8cd40c57028ad2b08ba8fa2fffd75d930aa29b77fb2",
+      "integrity": "sha512-tjq+B1NEE2wR3CcbfaBMi17Kg634w7ZfNdjdVGZ6MaYV04ceYJLU54Wfs+cuNWOnwxHYy2c2sGJ8GXcF2wgWmA=="
     },
     {
       "component": "orbit-gallery",
       "package": "@brajesh31-dev/arcflow-orbit-gallery",
-      "archive": "brajesh31-dev-arcflow-orbit-gallery-1.0.0.tgz",
-      "sha256": "d043e0d2f2377475dc7f1c63675387c2e4747060634c56a940fe65684f100c2e",
-      "integrity": "sha512-Ot/wI5hCnZ3Ht0RXzzcvlR0Nzd9ChU4pcrwX0JKfGwMMD0oori7DinrVnbwB1+eCCokd4/qO+Y24JU/ZcPtlFg=="
+      "archive": "brajesh31-dev-arcflow-orbit-gallery-1.1.0.tgz",
+      "sha256": "b358c8ec3339cde1648305f8b761f4ff2027a360f2da0773a25959023b89ca68",
+      "integrity": "sha512-7JRh/5R2yfQ/PX9YaPt6CxbmbMIotm4hSKmy+BlyGhLgkMGxeT69quqgCCzq68sKCdXFUj04lYf2AAXgBA98PA=="
     },
     {
       "component": "scale-carousel",
       "package": "@brajesh31-dev/arcflow-scale-carousel",
-      "archive": "brajesh31-dev-arcflow-scale-carousel-1.0.0.tgz",
-      "sha256": "c934cde18f4565ec05a1bf9d1d844f97dde96cb033839d57e5a0b368f6d4b57a",
-      "integrity": "sha512-jBw2w9OFvnMpmRerDP4LGQ4Zflu9pu3idprO1HG7ccQOYeFgy49H+LYaknMmojuDcDFcC2ifCFWjsH57P3ku8w=="
+      "archive": "brajesh31-dev-arcflow-scale-carousel-1.1.0.tgz",
+      "sha256": "bdf96698f4756ba28254bca988e460f42a5a8c87fe1ec08be724439857c4b4f1",
+      "integrity": "sha512-QWILO54w/cS6kRm2L8fN37fsckbjtYBam0tNtGFMyTalcXqYVJHBHbV475mF59uLAVE4f4kssFwDiNd2nYa5tA=="
     },
     {
       "component": "glass-carousel",
       "package": "@brajesh31-dev/arcflow-glass-carousel",
-      "archive": "brajesh31-dev-arcflow-glass-carousel-1.0.0.tgz",
-      "sha256": "d264d72715070b5b248537ca7047f51ecabc0afd1331eda9940e6ecdb45dd9f7",
-      "integrity": "sha512-Ix2vAapwjXYrCyONEifrNJ8h7g/iCbXd0cWw4PihAmkb83oW2/1s99kEgxcVpga7mIbi6DVb8nAiNJ6eyitY4A=="
+      "archive": "brajesh31-dev-arcflow-glass-carousel-1.1.0.tgz",
+      "sha256": "75724a4b23ebd4d7c33132726e04430283710313184abacee824d01e6cb907f8",
+      "integrity": "sha512-57HYrPyiwfmmDcWFxn7MjsHwXnG8hYdnYshgWNFJDbnr7t66jwVeoA2+tbPRzWKvuF9/XepKe6emdEPVA1KAtw=="
     },
     {
       "component": "liquid-carousel",
       "package": "@brajesh31-dev/arcflow-liquid-carousel",
-      "archive": "brajesh31-dev-arcflow-liquid-carousel-1.0.0.tgz",
-      "sha256": "4d9e8de1f85e2aeeca3fd35ecadbae6a974d94c22d177cd732f65cc1b5ed5b7e",
-      "integrity": "sha512-dgWTsjpx4slQ4fqCuwVAppEQx4tojfNklKE9WrBArhev4046vIz5LDs90pBuT+oGkQ52RMO1igM4DfPBDpyTNg=="
+      "archive": "brajesh31-dev-arcflow-liquid-carousel-1.1.0.tgz",
+      "sha256": "144bdf5812a53c78ca888c4961d95d4076cfffa086604c9562d6f6109d439174",
+      "integrity": "sha512-dDTkHmcQRaD058AZZepWs+WVNy9FdkNsVgP3TEvSrItwFc3vD/Nqb+ognNGarPINOnvbW2BrLTM3LSBE3wfqXg=="
     },
     {
       "component": "media-carousel",
       "package": "@brajesh31-dev/arcflow-media-carousel",
-      "archive": "brajesh31-dev-arcflow-media-carousel-1.0.0.tgz",
-      "sha256": "210cf1133fb54f7ede03a92e12d28b9a06ce25a7a4e54d153f4e052663e97cf7",
-      "integrity": "sha512-4xRhVgubI4j0hp3yF+SYgVDqWiNRbwDVS0iNFsxTakdpecCrENjiwDdEKFjMHeXypwQA0PoNGoRMHtTd1hY0/w=="
+      "archive": "brajesh31-dev-arcflow-media-carousel-1.1.0.tgz",
+      "sha256": "7bc45edb995d642b5d4f17dda296c2202fb655e389d53a4c835cd8f5bb91aa96",
+      "integrity": "sha512-ml32EVo5RkSdOOfGNEDfjyR5FX7OPW3V+kNGGVyl3eASl/laojyHiyc+o5zKIk7s+ecloKiQjEA14yLmxK1eWA=="
     },
     {
       "component": "stamp-scrapbook",
       "package": "@brajesh31-dev/arcflow-stamp-scrapbook",
-      "archive": "brajesh31-dev-arcflow-stamp-scrapbook-1.0.0.tgz",
-      "sha256": "617bd36e8f08bfba74bce6ba41fe0e927a5beac6b6b59a29427c093b33eaf7e0",
-      "integrity": "sha512-9rr5cq4KLmOHP4eW8/GVr0heT/V3ml8hJsOK0kJBaWzUk98EGnoQPik35fp1dFEP3/HzmKfUYJDhFc54QybWVQ=="
+      "archive": "brajesh31-dev-arcflow-stamp-scrapbook-1.1.0.tgz",
+      "sha256": "c9fa90b305eb138b02cff4a07577f8190d9ad22ee872259435a14a96585c81ce",
+      "integrity": "sha512-WuVBppLyVSm1LTQKXX5RlW82JYK/8+v7fJQl8827OW+eJ9xPnKL+aGBAXIiL476Y4vW655UL3NpP71Lc2/ujAA=="
     },
     {
       "component": "arc-flow-carousel",
       "package": "@brajesh31-dev/arcflow-arc-flow-carousel",
-      "archive": "brajesh31-dev-arcflow-arc-flow-carousel-1.0.0.tgz",
-      "sha256": "0cd4853a74f53f6a8d83a03fb1690a9c3317cccc910583540d6775008a5cef87",
-      "integrity": "sha512-TwPv7l3yit+w7BEFAWscSaVQFB6PgOCNReOtrWec5wkt/Xpbvj+dtYz9TXJmit5hjTpNajPOFGHZ3Y5hgsv4Xw=="
+      "archive": "brajesh31-dev-arcflow-arc-flow-carousel-1.1.0.tgz",
+      "sha256": "db581c4c2f179654e6a9ba40b17b76e1ea5ef2a6295df60491779cbdd15da105",
+      "integrity": "sha512-0GXU+aJCqLz/lbXKmHnIi52hjf5846BHhBQKfBGViK9OvBHChrxzp+xVeigUrx3DgIEryDWvtE/P0HQt7JbqPA=="
     },
     {
       "component": "image-corridor",
       "package": "@brajesh31-dev/arcflow-image-corridor",
-      "archive": "brajesh31-dev-arcflow-image-corridor-1.0.0.tgz",
-      "sha256": "9c5c1e5b724ff2f1f1601418b6a47ac7ca2d0e4bbcad1174e6822483eff19272",
-      "integrity": "sha512-MsQgGsCc08hKYh5H++DdVZaXCkXW9hCgitQNwEEEgdc2jbXszN0dNZpeMvKBSL2KNKhq3LfLF890sX6CiQAXKA=="
+      "archive": "brajesh31-dev-arcflow-image-corridor-1.1.0.tgz",
+      "sha256": "34e904df9f6d088440b18cfed8fb5578d6ffa747fcdde80d8d8b6a391b241470",
+      "integrity": "sha512-FJXk9JuNz4pcKF5d7vWG+P1SbEfKhzlLHGWbpI0rhG+fg09xoKV3rMysr2N0hUWqQtawRFl4eHAZD5vpDuQ1Ig=="
     },
     {
       "component": "orbit-carousel",
       "package": "@brajesh31-dev/arcflow-orbit-carousel",
-      "archive": "brajesh31-dev-arcflow-orbit-carousel-1.0.0.tgz",
-      "sha256": "a7bfe675bce816247f89f130f0797e16d146f2396ea2875a2b897782b2fe5b24",
-      "integrity": "sha512-mV4+XFYrL0B6IRC/6Pp1WOevzaJWV3iTdTKxwhqXG30QdMYhA6BxoGdEUmrVUTb3Ni7IgEawXjgUXDDAXbfy5Q=="
+      "archive": "brajesh31-dev-arcflow-orbit-carousel-1.1.0.tgz",
+      "sha256": "ef236f63d2e63b780a9e34b1d235eb133a5798309408b7241dd5555416cae5ee",
+      "integrity": "sha512-0xoazIUzV0ot6ptaMDItOkVOLXzC2I2oZZRddWXQ4JpZ6WXYZsQZi6JQ+1vlNIYZO+wE2ZTqim/yfNbP/RgyBw=="
     },
     {
       "component": "stack-flow-carousel",
       "package": "@brajesh31-dev/arcflow-stack-flow-carousel",
-      "archive": "brajesh31-dev-arcflow-stack-flow-carousel-1.0.0.tgz",
-      "sha256": "2e35ca7a5c2f6ead52ed69e5ad9ff22e890fc34ab2e94d7eda669cfc41ac65f9",
-      "integrity": "sha512-9jYxe6Z50cgJmz3sf919sknYYAY6dh7ajIxblN8qvTWnYEGePOKZKVfp4EdYGiUrd+edC/n/uHmE/5uk0a1g3g=="
+      "archive": "brajesh31-dev-arcflow-stack-flow-carousel-1.1.0.tgz",
+      "sha256": "7781c1a49c38bdd5d8a7e32194551fc5f31125629ac918cc5422731f6210c480",
+      "integrity": "sha512-kEq0QgjafUg31OnGu+al3o1P60YjTTrz3LOEzP7WGnDBQIZzP27uyhPfd1leWSJClwQ6x+wH/mLfUmfovGRLKw=="
     },
     {
       "component": "slider-studio",
       "package": "@brajesh31-dev/arcflow-slider-studio",
-      "archive": "brajesh31-dev-arcflow-slider-studio-1.0.0.tgz",
-      "sha256": "2b2e538efe53243a512980565227ee216b2ba6ea4dbdcc721c25fb631726f0db",
-      "integrity": "sha512-NVbSuu2PHD2cKp3FHfVVVid/m6WoMFdDPLb3OhBLMEIykmtmLJuxYKT76IupbS1ZxzyZMOoWJoJ5UQoz+Gks3Q=="
+      "archive": "brajesh31-dev-arcflow-slider-studio-1.1.0.tgz",
+      "sha256": "5a711097023d0f6613037bbe1cc3949742692cd2239e9f60a53645a62a40feb1",
+      "integrity": "sha512-LIz3/ZwplG8p/XWYqj4thMF16CGoWnr7BWek/3K6OOIEevh1LHoh2GQEUF0eUBtQA0SVeDIteHuxe/qwktpDXw=="
     },
     {
       "component": "lumina-parallax",
       "package": "@brajesh31-dev/arcflow-lumina-parallax",
-      "archive": "brajesh31-dev-arcflow-lumina-parallax-1.0.0.tgz",
-      "sha256": "428cd04d75a2a80a9d2d6d8c45206011219e8e0828c31feea129377c6bbc28dd",
-      "integrity": "sha512-9x/5VQpUPOF30aLQ+rj2ks/whZq2/FRcFZVVNSmnB+mHsVbzl4cHMv4dOcXWn1yYKSkgOG+vX5ngKhOz1QALGw=="
+      "archive": "brajesh31-dev-arcflow-lumina-parallax-1.1.0.tgz",
+      "sha256": "3e706a96e5ccd460dedd22e0031edf20fb6e0b3376ad866bc203b10dc51a8553",
+      "integrity": "sha512-kg9xfVXl2DDSyYs1D+KS/PQI5wDFdCGubBZRwkQ54mDKkjZQ7t647wpcgrc0hLQBpG2kMfxNLoDSScz4Oqj4Yg=="
     },
     {
       "component": "focus-slideshow",
       "package": "@brajesh31-dev/arcflow-focus-slideshow",
-      "archive": "brajesh31-dev-arcflow-focus-slideshow-1.0.0.tgz",
-      "sha256": "fd25d111d5a0bc286ec55403f5d2c53d5ed35f165657038825b560fb4f6964cc",
-      "integrity": "sha512-wqqv0wXPbBhe5yGLJUhSMCMD+P+fhBgrIly3NCs6yH1P8ILD74q82U9ADK/0mZ0tBKFAQT3XLj70g+9rf2oGOQ=="
+      "archive": "brajesh31-dev-arcflow-focus-slideshow-1.1.0.tgz",
+      "sha256": "bf747650ddc25de65ffe129e5c50cd0ed5625d78c9027c057044cf6884fc5c25",
+      "integrity": "sha512-BjmA0Ul4U+CkZ0lteIQ+lGSd2ApQ2NHJZx0PY5Y148J/Ti7+77KCVoe3HQ98dJelLQoFMiFaIdNhiC27SulSCw=="
     },
     {
       "component": "waveflow-carousel",
       "package": "@brajesh31-dev/arcflow-waveflow-carousel",
-      "archive": "brajesh31-dev-arcflow-waveflow-carousel-1.0.0.tgz",
-      "sha256": "0d322201b859def6519da73ee283d34765a2ee4897655a95520796831b43dde4",
-      "integrity": "sha512-Q8XC/KFMPPZoor401Gtwy95bFJEKHD5U5XajPD/km5D2NtfgiLT9GfRv2yZRCQsNs6eMVxMoGGrbvRQJb2+uGQ=="
+      "archive": "brajesh31-dev-arcflow-waveflow-carousel-1.1.0.tgz",
+      "sha256": "c6fd886a583816ce671b2fe43aa9cee64fc3859a0c13a36a444f3ee4bfeb1d3f",
+      "integrity": "sha512-z41wh76kDehZkc5OJTOaXu8WYeDxdz1GuwIycFCEkiE3h8+uF+kV4leihe3RpGnP2UUnoXL2RENxqipqYQ7wjg=="
     }
   ]
 }

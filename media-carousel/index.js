@@ -1,3 +1,4 @@
+import {demoMotion} from '../folio-slider/core.js';
 const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const mod=(x,n)=>((x%n)+n)%n;
 const photo=(x)=>{const img=el('img');img.alt=x.alt??x.title??'';img.draggable=false;if(x.poster||x.type!=='video')img.src=x.poster||x.src||'';return img};
@@ -26,5 +27,6 @@ export function mount(host,items){
  const hero=el('div');hero.className='hero';const band=el('div');band.className='caption';const title=el('p');title.setAttribute('aria-live','polite');const nav=el('div');nav.className='nav';const tray=el('div');tray.className='repository';let i=0;
  function set(j){i=mod(j,items.length);const x=items[i];let visual;if(x.type==='video'){visual=el('video');visual.controls=true;visual.playsInline=true;visual.preload='metadata';if(x.poster)visual.poster=x.poster;visual.src=x.src}else visual=photo(x);hero.replaceChildren(visual);if(!reduce())visual.animate([{opacity:.25,transform:'translateX(16px)'},{opacity:1,transform:'translateX(0)'}],{duration:290});title.textContent=x.title??'';chips.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))}
  const chips=items.map((x,k)=>{const b=btn('',()=>set(k),x.title??'Media '+(k+1));b.append(photo(x));return b});tray.append(...chips);
- const step=d=>set(i+d);nav.append(btn('←',()=>step(-1),'Previous media'),btn('→',()=>step(1),'Next media'));band.append(title,nav);stage.append(hero,band,tray);set(0);keys(stage,step);swipe(stage,()=>{},x=>{if(Math.abs(x)>25)step(-Math.sign(x))});return destroy;
+ const step=d=>set(i+d);nav.append(btn('←',()=>step(-1),'Previous media'),btn('→',()=>step(1),'Next media'));band.append(title,nav);stage.append(hero,band,tray);set(0);keys(stage,step);swipe(stage,()=>{},x=>{if(Math.abs(x)>25)step(-Math.sign(x))});const toggle=btn('Pause motion',()=>{});nav.append(toggle);const stop=demoMotion(stage,step,{button:toggle,allowed:()=>items.length>1});
+ return ()=>{stop();destroy()};
 }

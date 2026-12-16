@@ -23,14 +23,14 @@ var ease = (v) => {
   const x = clamp(v);
   return x * x * (3 - 2 * x);
 };
-var INTRO_MS = 3820;
+var INTRO_MS = 4550;
 function introPose(elapsed, index, count) {
   const t = clamp(elapsed / INTRO_MS), delay = index / Math.max(1, count - 1) * 0.13;
-  const fan = ease((t - delay) / 0.235), fold = ease((t - 0.59 - delay * 0.44) / 0.155);
+  const fan = ease((t - delay) / 0.22), fold = ease((t - 0.52 - delay * 0.31) / 0.135);
   const radius = fan * (1 - fold), angle = -Math.PI / 2 + Math.PI * 2 * (index / count) + t * 2.72;
   const opacity = ease((t - delay) / 0.08) * (1 - ease((t - 0.776) / 0.099));
   const spread = ease((t - 0.76) / 0.24);
-  return { radius, angle, opacity, spread, mediaOpacity: ease((t - 0.785) / 0.095) };
+  return { radius, angle, opacity, spread, spreadY: ease((t - 0.81) / 0.19), mediaOpacity: ease((t - 0.785) / 0.095) };
 }
 
 // arcflow-gallery/index.js
@@ -95,6 +95,12 @@ var ArcflowGallery = class extends HTMLElement {
     this.#stage = s.querySelector(".stage");
     this.#dlg = s.querySelector("dialog");
     this.#resize = new ResizeObserver(() => this.#paint());
+    this.#reduced.addEventListener("change", () => {
+      this.#stopIntro();
+      this.#flowUI();
+      this.#flowSchedule();
+      this.#paint();
+    });
     this.#stage.addEventListener("pointerdown", this.#down);
     this.#stage.addEventListener("pointermove", this.#move);
     for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) this.#stage.addEventListener(event, this.#up);
@@ -144,11 +150,12 @@ var ArcflowGallery = class extends HTMLElement {
     if (!window.AudioContext && !window.webkitAudioContext) s.querySelector("[data-audio]").hidden = true;
     this.#update();
   }
-  static observedAttributes = ["flow"];
+  static observedAttributes = ["flow", "paused"];
   attributeChangedCallback() {
     if (this.#stage) {
       this.#flowUI();
       this.#flowSchedule();
+      this.#paint();
     }
   }
   connectedCallback() {
@@ -262,10 +269,10 @@ var ArcflowGallery = class extends HTMLElement {
         this.#stopIntro();
         return;
       }
-      const { spread, mediaOpacity } = introPose(elapsed, 0, previews.length);
+      const { spread, spreadY, mediaOpacity } = introPose(elapsed, 0, previews.length);
       stage.style.backgroundColor = `color-mix(in srgb,#eeefe9 ${Math.round((1 - spread) * 100)}%,var(--stock))`;
       strip.style.opacity = String(mediaOpacity);
-      strip.style.transform = `scale(${0.26 + 0.74 * spread},${0.29 + 0.71 * spread})`;
+      strip.style.transform = `scale(${0.14 + 0.86 * spread},${0.21 + 0.79 * spreadY})`;
       previews.forEach((im, i) => {
         const p = introPose(elapsed, i, previews.length), x = Math.cos(p.angle) * radius * p.radius, y = Math.sin(p.angle) * radius * p.radius;
         im.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px),calc(-50% + ${y.toFixed(2)}px),0)`;
@@ -371,7 +378,7 @@ var ArcflowGallery = class extends HTMLElement {
       c.style.visibility = Math.abs(o + half) > 3 ? "hidden" : "visible";
       const video = c.querySelector("video");
       if (video) {
-        const show = Math.abs((o + half) * stride) < (this.#stage.clientWidth + w) * 0.52 && !this.#dlg.open && !this.#stage.hasAttribute("data-intro") && !this.#reduced.matches;
+        const show = Math.abs((o + half) * stride) < (this.#stage.clientWidth + w) * 0.52 && !this.#dlg.open && !this.hasAttribute("paused") && !this.ownerDocument.hidden && !this.#stage.hasAttribute("data-intro") && !this.#reduced.matches;
         if (this.#videoVisibility.get(video) !== show) {
           this.#videoVisibility.set(video, show);
           if (show) video.play().catch(() => {
@@ -458,7 +465,7 @@ var ArcflowGallery = class extends HTMLElement {
     if (!this.isConnected || !this.hasAttribute("flow") || this.#reduced.matches || this.#items.length < 2) return;
     const dt = this.#flowLast ? Math.min(32, now - this.#flowLast) : 0;
     this.#flowLast = now;
-    if (!this.ownerDocument.hidden && !this.#stage.hasAttribute("data-intro") && !this.#drag && !this.#dlg.open && this.#raf === void 0 && now >= this.#flowPauseUntil && !this.shadowRoot.querySelector(".controls").matches(":focus-within")) {
+    if (!this.ownerDocument.hidden && !this.#stage.hasAttribute("data-intro") && !this.hasAttribute("paused") && !this.#drag && !this.#dlg.open && this.#raf === void 0 && now >= this.#flowPauseUntil && !this.shadowRoot.querySelector(".controls").matches(":focus-within")) {
       this.#p += dt * 69e-6;
       this.#aim = this.#p;
       const i = mod(Math.round(this.#p), this.#items.length);

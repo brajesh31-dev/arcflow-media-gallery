@@ -1,3 +1,4 @@
+import {demoMotion} from '../folio-slider/core.js';
 const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const mod=(x,n)=>((x%n)+n)%n;
 const photo=(x)=>{const img=el('img');img.alt=x.alt??x.title??'';img.draggable=false;if(x.poster||x.type!=='video')img.src=x.poster||x.src||'';return img};
@@ -32,5 +33,6 @@ export function mount(host,items){
  foot.append(btn('‹',()=>select(-1),'Previous media'),title,btn('›',()=>select(1),'Next media'));stage.append(plate,foot);select(0);keys(stage,select);
  stage.addEventListener('pointermove',e=>{if(reduce()||e.pointerType==='touch')return;const r=plate.getBoundingClientRect();lens.style.left=Math.max(8,Math.min(62,(e.clientX-r.x)/r.width*100-17))+'%'});
  stage.addEventListener('wheel',e=>{const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(dx)<12)return;e.preventDefault();if(performance.now()-last>290){last=performance.now();select(Math.sign(dx))}},{passive:false});
- swipe(plate,()=>{},x=>{if(Math.abs(x)>25)select(-Math.sign(x))});return destroy;
+ swipe(plate,()=>{},x=>{if(Math.abs(x)>25)select(-Math.sign(x))});const toggle=btn('Pause motion',()=>{});foot.append(toggle);const stop=demoMotion(stage,select,{button:toggle,allowed:()=>items.length>1});
+ return ()=>{stop();destroy()};
 }

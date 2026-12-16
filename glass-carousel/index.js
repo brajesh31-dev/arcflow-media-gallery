@@ -1,3 +1,4 @@
+import {demoMotion} from '../folio-slider/core.js';
 const el=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const mod=(x,n)=>((x%n)+n)%n;
 const photo=(x)=>{const img=el('img');img.alt=x.alt??x.title??'';img.draggable=false;if(x.poster||x.type!=='video')img.src=x.poster||x.src||'';return img};
@@ -33,5 +34,6 @@ export function mount(host,items){
  stage.append(orb,copy);select(0);keys(stage,select);
  stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<7)return;e.preventDefault();if(performance.now()-last>320){last=performance.now();select(Math.sign(e.deltaY))}},{passive:false});
  swipe(stage,()=>{},x=>{if(Math.abs(x)>25)select(-Math.sign(x))});
- return destroy;
+ const toggle=btn('Pause motion',()=>{});copy.append(toggle);const stop=demoMotion(stage,select,{button:toggle,allowed:()=>items.length>1});
+ return ()=>{stop();destroy()};
 }

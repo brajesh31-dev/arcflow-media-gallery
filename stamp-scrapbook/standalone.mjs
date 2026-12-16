@@ -73,7 +73,7 @@ function mount(host, items) {
   if (!items.length) return destroy;
   const ring = el("div");
   ring.className = "ring";
-  let angle = 0, j = 0, drag = false, moved = -Infinity, vel = 0.18, hover = 0, paused = false, visible = true, raf;
+  let angle = 0, j = 0, drag = false, moved = -Infinity, vel = 0.18, hover = 0, paused = false, visible = false, raf;
   const dialog = el("dialog");
   dialog.setAttribute("aria-label", "Postcard memory");
   const dest = el("div");
@@ -143,6 +143,12 @@ function mount(host, items) {
   ring.addEventListener("pointerleave", () => {
     hover = 0;
   });
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  const motionUi = () => {
+    stop.hidden = mq.matches;
+  };
+  motionUi();
+  mq.addEventListener("change", motionUi);
   const observer = new IntersectionObserver((e) => {
     visible = e[0].isIntersecting;
   });
@@ -150,7 +156,7 @@ function mount(host, items) {
   const resize = new ResizeObserver(render);
   resize.observe(stage);
   const animate = () => {
-    if (visible && !reduce() && !paused && !drag && !dialog.open) {
+    if (visible && !stage.ownerDocument.hidden && !reduce() && !paused && !drag && !dialog.open) {
       vel += (0.19 + hover - vel) * 0.045;
       angle += vel;
       render();
@@ -163,6 +169,7 @@ function mount(host, items) {
     observer.disconnect();
     resize.disconnect();
     cancelAnimationFrame(raf);
+    mq.removeEventListener("change", motionUi);
     destroy();
   };
 }

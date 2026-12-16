@@ -71,7 +71,7 @@ function mount(host, items) {
  header,footer{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:201;pointer-events:none}header{top:14px;letter-spacing:.23em;font:12px monospace}footer{bottom:12px}footer button{pointer-events:auto;background:#10141b;color:#fff;border:1px solid #f1ede377;padding:8px 12px}
  `);
   if (!items.length) return destroy;
-  let pos = 0, paused = reduce(), visible = true, last = 0, raf;
+  let pos = 0, paused = false, visible = false, last = 0, raf;
   const cards = items.map((x, k) => {
     const tile = el("figure");
     tile.className = "tile";
@@ -90,7 +90,7 @@ function mount(host, items) {
     return tile;
   });
   const head = el("header", "IMAGE CORRIDOR"), foot = el("footer"), speed = el("span", "01 / DEPTH STUDY");
-  const toggle = btn(paused ? "Play" : "Pause", () => {
+  const toggle = btn("Pause", () => {
     paused = !paused;
     toggle.textContent = paused ? "Play" : "Pause";
     toggle.setAttribute("aria-pressed", String(paused));
@@ -114,19 +114,26 @@ function mount(host, items) {
   }
   function playback() {
     for (const v of stage.querySelectorAll("video")) {
-      if (visible && !paused) v.play().catch(() => {
+      if (visible && !stage.ownerDocument.hidden && !paused && !reduce()) v.play().catch(() => {
       });
       else v.pause();
     }
   }
   const loop = (t) => {
-    if (last && visible && !paused) {
+    if (last && visible && !stage.ownerDocument.hidden && !paused && !reduce()) {
       pos += Math.min(t - last, 40) * 77e-5;
       paint();
     }
     last = t;
     raf = requestAnimationFrame(loop);
   };
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  const motionUi = () => {
+    toggle.hidden = mq.matches;
+    playback();
+  };
+  motionUi();
+  mq.addEventListener("change", motionUi);
   const io = new IntersectionObserver((e) => {
     visible = e[0].isIntersecting;
     playback();
@@ -134,6 +141,7 @@ function mount(host, items) {
   io.observe(stage);
   const ro = new ResizeObserver(paint);
   ro.observe(stage);
+  stage.ownerDocument.addEventListener("visibilitychange", playback);
   keys(stage, step);
   swipe(stage, () => {
   }, (x) => {
@@ -147,6 +155,8 @@ function mount(host, items) {
     playback();
     io.disconnect();
     ro.disconnect();
+    mq.removeEventListener("change", motionUi);
+    stage.ownerDocument.removeEventListener("visibilitychange", playback);
     destroy();
   };
 }

@@ -1,3 +1,51 @@
+// folio-slider/core.js
+function demoMotion(stage, advance, { button, interval = 4300, allowed = () => true } = {}) {
+  const doc = stage.ownerDocument, win = doc.defaultView;
+  const preference = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = false, enabled = true, id, hold = 0;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    reset();
+  }, { threshold: 0.18 });
+  const guard = () => inView && enabled && !preference.matches && !doc.hidden;
+  const label = () => {
+    if (button) {
+      button.textContent = enabled ? "Pause motion" : "Resume motion";
+      button.hidden = preference.matches;
+      button.setAttribute("aria-label", button.textContent);
+    }
+  };
+  const reset = () => {
+    clearInterval(id);
+    id = void 0;
+    label();
+    if (guard()) id = setInterval(() => {
+      if (guard() && performance.now() > hold && !stage.matches(":hover,:focus-within") && allowed()) advance(1);
+    }, interval);
+  };
+  const toggle = () => {
+    enabled = !enabled;
+    reset();
+  };
+  const pauseBriefly = () => {
+    hold = performance.now() + interval;
+  };
+  stage.addEventListener("pointerdown", pauseBriefly);
+  button?.addEventListener("click", toggle);
+  doc.addEventListener("visibilitychange", reset);
+  preference.addEventListener("change", reset);
+  label();
+  observer.observe(stage);
+  return () => {
+    clearInterval(id);
+    observer.disconnect();
+    doc.removeEventListener("visibilitychange", reset);
+    preference.removeEventListener("change", reset);
+    stage.removeEventListener("pointerdown", pauseBriefly);
+    button?.removeEventListener("click", toggle);
+  };
+}
+
 // stack-flow-carousel/rail.js
 var wrap = (n, l) => (n % l + l) % l;
 var delta = (i, x, n) => wrap(i - x + n / 2, n) - n / 2;
@@ -137,9 +185,14 @@ function rail(host, items, config) {
   shadow.append(style, stage, bar);
   announce();
   function draw(t = performance.now()) {
+    raf = 0;
+    if (!visited || doc.hidden) {
+      last = 0;
+      return;
+    }
     const dt = last ? Math.min(40, t - last) : 16;
     last = t;
-    if (playing && visited && !doc.hidden && !drag && !mq.matches) target += dt * config.drift;
+    if (playing && visited && !doc.hidden && !drag && !mq.matches && !stage.matches(":hover,:focus-within")) target += dt * config.drift;
     if (!drag) position = mq.matches ? target : position + (target - position) * (1 - Math.exp(-dt / 82));
     const w = stage.clientWidth || 600, h = stage.clientHeight || 340;
     for (const { el, i, row, media } of cards) {
@@ -202,14 +255,28 @@ function rail(host, items, config) {
       move(Math.sign(amount));
     }
   }, { passive: false });
+  let stop;
+  if (!config.drift) {
+    const toggle = button("Pause motion", () => {
+    });
+    bar.append(toggle);
+    stop = demoMotion(stage, move, { button: toggle, allowed: () => items.length > 1 });
+  }
+  const wake = () => {
+    if (visited && !doc.hidden && !raf) raf = requestAnimationFrame(draw);
+  };
   const io = typeof IntersectionObserver === "function" ? new IntersectionObserver((e) => {
     visited = e.at(-1)?.isIntersecting ?? true;
+    wake();
   }) : null;
   io?.observe(stage);
-  raf = requestAnimationFrame(draw);
+  doc.addEventListener("visibilitychange", wake);
+  wake();
   return () => {
     cancelAnimationFrame(raf);
     io?.disconnect();
+    stop?.();
+    doc.removeEventListener("visibilitychange", wake);
     root.remove();
   };
 }

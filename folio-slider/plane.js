@@ -1,4 +1,4 @@
-import{create,make,controls,offset,mod,tiles,gestures,viewer}from './core.js';
+import{create,make,controls,offset,mod,tiles,gestures,viewer,demoMotion}from './core.js';
 export function plane(host,items,spec) {
  const css=`
  .shell{background:${spec.paper};color:${spec.ink};padding:14px}
@@ -15,12 +15,12 @@ export function plane(host,items,spec) {
     b.style.opacity=String(state.opacity);b.style.filter=state.filter||'';b.style.zIndex=String(state.z??100-Math.floor(Math.abs(d)*12));b.style.pointerEvents=state.opacity<.12?'none':'auto';b.tabIndex=i===cur?0:-1;b.setAttribute('aria-current',String(i===cur));
   });
  };
- let timer;
+ let stop;
  const drag=gestures(stage,n=>update(cur+n),{move:d=>{stage.classList.add('dragging');travel=d;update(pos-d/Math.min(270,Math.max(80,stage.clientWidth*.24)),true)},done:()=>{stage.classList.remove('dragging');if(Math.abs(travel)<26)update(cur);travel=0}});
  const cards=tiles(items,stage,(i,b,e)=>{if(drag(e))return;if(i===cur)viewer(shell,items,i);else update(i)});
  if(spec.decorate)cards.forEach((b,i)=>spec.decorate(b,items[i]));
  const title=controls(shell,n=>update(cur+n));const play=make('button');play.type='button';play.textContent='Play';play.setAttribute('aria-label','Auto advance');
- if(spec.autoplay){let on=false;shell.querySelector('.nav').prepend(play);play.addEventListener('click',()=>{on=!on;play.textContent=on?'Stop':'Play';clearInterval(timer);if(on)timer=setInterval(()=>{if(!stage.matches(':hover,:focus-within')&&!shell.querySelector('dialog'))update(cur+1)},2800)})}
+ if(spec.autoplay){shell.querySelector('.nav').prepend(play);stop=demoMotion(stage,()=>update(cur+1),{button:play,allowed:()=>count>1&&!shell.querySelector('dialog')})}
  const ro=new ResizeObserver(()=>update(cur));ro.observe(stage);update(0);
- return()=>{ro.disconnect();clearInterval(timer);destroy()};
+ return()=>{ro.disconnect();stop?.();destroy()};
 }

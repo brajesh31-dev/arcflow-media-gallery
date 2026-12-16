@@ -25,7 +25,7 @@ export function mount(host,items){
  dialog{background:#f4e6c6;color:#39241e;border:1px solid;max-width:min(90vw,620px);padding:22px}dialog::backdrop{background:#20131088}dialog img{height:min(44vh,310px)}dialog button{padding:7px;margin:5px;background:transparent;border:1px solid}dialog h2{font:30px Georgia}.seal{color:#941f28;font:bold 14px Georgia}.meta{font:italic 17px Georgia}
  `);
  if(!items.length)return destroy;
- const ring=el('div');ring.className='ring';let angle=0,j=0,drag=false,moved=-Infinity,vel=.18,hover=0,paused=false,visible=true,raf;
+ const ring=el('div');ring.className='ring';let angle=0,j=0,drag=false,moved=-Infinity,vel=.18,hover=0,paused=false,visible=false,raf;
  const dialog=el('dialog');dialog.setAttribute('aria-label','Postcard memory');const dest=el('div');const title=el('h2'),meta=el('p'),seal=el('span','POST ARCHIVE · VERIFIED IMPRESSION');seal.className='seal';meta.className='meta';
  function view(k){j=mod(k,items.length);const x=items[j];dest.replaceChildren(photo(x));title.textContent=x.title??'';meta.textContent=x.detail??x.alt??'A note from the field.';if(!dialog.open)dialog.showModal()}
  const cards=items.map((x,k)=>{const b=btn('',()=>{if(performance.now()-moved>240)view(k)},x.title??'Read postcard '+(k+1));b.className='stamp';b.append(photo(x),el('span','FIELD POST / '+String(k+1).padStart(2,'0')));return b});
@@ -39,8 +39,9 @@ export function mount(host,items){
  let d0=0;swipe(ring,d=>{drag=true;angle+=(d-d0)*.65;vel=(d-d0)*.12;d0=d;render()},x=>{if(x)moved=performance.now();drag=false;d0=0});
  swipe(dialog,()=>{},x=>{if(Math.abs(x)>25)view(j-Math.sign(x))});
  ring.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hover=(e.offsetX/stage.clientWidth-.5)*.4});ring.addEventListener('pointerleave',()=>{hover=0});
+ const mq=matchMedia('(prefers-reduced-motion: reduce)');const motionUi=()=>{stop.hidden=mq.matches};motionUi();mq.addEventListener('change',motionUi);
  const observer=new IntersectionObserver(e=>{visible=e[0].isIntersecting});observer.observe(stage);
  const resize=new ResizeObserver(render);resize.observe(stage);
- const animate=()=>{if(visible&&!reduce()&&!paused&&!drag&&!dialog.open){vel+=(.19+hover-vel)*.045;angle+=vel;render()}raf=requestAnimationFrame(animate)};render();animate();
- return ()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(raf);destroy()};
+ const animate=()=>{if(visible&&!stage.ownerDocument.hidden&&!reduce()&&!paused&&!drag&&!dialog.open){vel+=(.19+hover-vel)*.045;angle+=vel;render()}raf=requestAnimationFrame(animate)};render();animate();
+ return ()=>{observer.disconnect();resize.disconnect();cancelAnimationFrame(raf);mq.removeEventListener('change',motionUi);destroy()};
 }

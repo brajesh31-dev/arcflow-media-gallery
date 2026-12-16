@@ -1,3 +1,4 @@
+import {demoMotion} from '../folio-slider/core.js';
 const wrap=(n,l)=>((n%l)+l)%l;
 const delta=(i,x,n)=>wrap(i-x+n/2,n)-n/2;
 export function rail(host,items,config){
@@ -47,8 +48,9 @@ export function rail(host,items,config){
  });
  shadow.append(style,stage,bar);announce();
  function draw(t=performance.now()){
+  raf=0;if(!visited||doc.hidden){last=0;return}
   const dt=last?Math.min(40,t-last):16;last=t;
-  if(playing&&visited&&!doc.hidden&&!drag&&!mq.matches)target+=dt*config.drift;
+  if(playing&&visited&&!doc.hidden&&!drag&&!mq.matches&&!stage.matches(':hover,:focus-within'))target+=dt*config.drift;
   if(!drag)position=mq.matches?target:position+(target-position)*(1-Math.exp(-dt/82));
   const w=stage.clientWidth||600,h=stage.clientHeight||340;
   for(const {el,i,row,media} of cards){
@@ -68,6 +70,8 @@ export function rail(host,items,config){
  stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)stopDrag(e)});
  stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
  stage.addEventListener('wheel',e=>{const amount=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!amount)return;e.preventDefault();if(performance.now()-wheelAt>210){wheelAt=performance.now();move(Math.sign(amount))}},{passive:false});
- const io=typeof IntersectionObserver==='function'?new IntersectionObserver(e=>{visited=e.at(-1)?.isIntersecting??true}):null;io?.observe(stage);raf=requestAnimationFrame(draw);
- return ()=>{cancelAnimationFrame(raf);io?.disconnect();root.remove()};
+ let stop; if(!config.drift){const toggle=button('Pause motion',()=>{});bar.append(toggle);stop=demoMotion(stage,move,{button:toggle,allowed:()=>items.length>1});}
+ const wake=()=>{if(visited&&!doc.hidden&&!raf)raf=requestAnimationFrame(draw)};
+ const io=typeof IntersectionObserver==='function'?new IntersectionObserver(e=>{visited=e.at(-1)?.isIntersecting??true;wake()}):null;io?.observe(stage);doc.addEventListener('visibilitychange',wake);wake();
+ return ()=>{cancelAnimationFrame(raf);io?.disconnect();stop?.();doc.removeEventListener('visibilitychange',wake);root.remove()};
 }

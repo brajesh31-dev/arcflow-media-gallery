@@ -3,12 +3,12 @@ const portrait=(id,title,alt,detail='Campaign still')=>({id,title,alt,detail,src
 export const campaignItems=[
  portrait('mirage','Mirage','A model with mirrored glasses in bright mountain sun.'),
  portrait('cobalt','Cobalt shelter','A model framed by folded blue technical fabric.'),
- portrait('caustic','Glass in sunlight','Blue glass petals refract a vivid orange light.'),
- portrait('clearing','The clearing','A woman in a butter-yellow scarf looks up in sunlight.'),
- portrait('pigment','Ultramarine','A portrait with bold cobalt makeup around one eye.'),
- portrait('weather','Weather study','A model in a red jacket holds a wildflower.'),
- {...portrait('prism','Heat prism','Dark amber light refracts through red acrylic.','Silent motion study'),type:'video',poster:asset('prism.webp'),src:asset('prism-motion.mp4')},
- {...portrait('undertow','Undertow','A dancer floats in dark blue water.','Silent motion study'),type:'video',poster:asset('undertow.webp'),src:asset('undertow.mp4')},
+ {...portrait('caustic','Glass in sunlight','Blue glass petals refract a vivid orange light.'),src:asset('tall-caustic.webp')},
+ {...portrait('clearing','The clearing','A woman in a butter-yellow scarf looks up in sunlight.'),src:asset('tall-clearing.webp')},
+ {...portrait('pigment','Ultramarine','A portrait with bold cobalt makeup around one eye.'),src:asset('tall-pigment.webp')},
+ {...portrait('weather','Weather study','A model in a red jacket holds a wildflower.'),src:asset('tall-weather.webp')},
+ {...portrait('prism','Heat prism','Dark amber light refracts through red acrylic.','Silent motion study'),type:'video',poster:asset('tall-ember.webp'),src:asset('ember-motion.mp4')},
+ {...portrait('undertow','Undertow','A dancer floats in dark blue water.','Silent motion study'),type:'video',poster:asset('tall-undertow.webp'),src:asset('undertow.mp4')},
  portrait('bronze','Copper light','A freckled model in bronze light against crimson silk.')
 ];
 export const fieldItems=[

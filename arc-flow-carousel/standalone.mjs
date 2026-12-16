@@ -1,3 +1,51 @@
+// folio-slider/core.js
+function demoMotion(stage, advance, { button, interval = 4300, allowed = () => true } = {}) {
+  const doc = stage.ownerDocument, win = doc.defaultView;
+  const preference = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = false, enabled = true, id, hold = 0;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    reset();
+  }, { threshold: 0.18 });
+  const guard = () => inView && enabled && !preference.matches && !doc.hidden;
+  const label = () => {
+    if (button) {
+      button.textContent = enabled ? "Pause motion" : "Resume motion";
+      button.hidden = preference.matches;
+      button.setAttribute("aria-label", button.textContent);
+    }
+  };
+  const reset = () => {
+    clearInterval(id);
+    id = void 0;
+    label();
+    if (guard()) id = setInterval(() => {
+      if (guard() && performance.now() > hold && !stage.matches(":hover,:focus-within") && allowed()) advance(1);
+    }, interval);
+  };
+  const toggle = () => {
+    enabled = !enabled;
+    reset();
+  };
+  const pauseBriefly = () => {
+    hold = performance.now() + interval;
+  };
+  stage.addEventListener("pointerdown", pauseBriefly);
+  button?.addEventListener("click", toggle);
+  doc.addEventListener("visibilitychange", reset);
+  preference.addEventListener("change", reset);
+  label();
+  observer.observe(stage);
+  return () => {
+    clearInterval(id);
+    observer.disconnect();
+    doc.removeEventListener("visibilitychange", reset);
+    preference.removeEventListener("change", reset);
+    stage.removeEventListener("pointerdown", pauseBriefly);
+    button?.removeEventListener("click", toggle);
+  };
+}
+
 // arc-flow-carousel/index.js
 var el = (tag, text = "") => Object.assign(document.createElement(tag), { textContent: text });
 var mod = (x, n) => (x % n + n) % n;
@@ -154,9 +202,14 @@ function mount(host, items) {
   const ro = new ResizeObserver(paint);
   ro.observe(stage);
   update();
+  const toggle = btn("Pause motion", () => {
+  });
+  controls.append(toggle);
+  const stop = demoMotion(stage, step, { button: toggle, allowed: () => items.length > 1 });
   return () => {
     cancelAnimationFrame(raf);
     ro.disconnect();
+    stop();
     destroy();
   };
 }

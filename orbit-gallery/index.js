@@ -1,4 +1,4 @@
-import{create,make,controls,mod,tiles,gestures,viewer}from '../folio-slider/core.js';
+import{create,make,controls,mod,tiles,gestures,viewer,demoMotion}from '../folio-slider/core.js';
 export function mount(host,items=[]){
  const {shell,destroy}=create(host,'Orbit Gallery',`
  .shell{background:#e8e9e2;padding:12px;--tile:clamp(72px,18%,185px)}
@@ -22,5 +22,6 @@ export function mount(host,items=[]){
  for(const [value,name] of [[false,'Orbit'],[true,'Grid']]){const b=make('button','',name);b.type='button';b.addEventListener('click',()=>{grid=value;stage.classList.toggle('grid',grid);[...top.children].forEach((k,i)=>k.setAttribute('aria-pressed',String(i===Number(grid))));position()});b.setAttribute('aria-pressed',String(!value));top.append(b)}
  function position(){const w=stage.clientWidth,h=stage.clientHeight;title.textContent=grid?'Drag cards to rearrange · Shift + arrow on a card':items[current]?.title||'';cards.forEach((b,i)=>{b.setAttribute('aria-current',String(i===current));if(grid){b.style.order=order.indexOf(i);b.style.transform='';b.style.opacity=1;b.style.zIndex='';b.style.pointerEvents='';b.tabIndex=0;return}
  const a=(i-current)*Math.PI*2/cards.length+angle,c=Math.cos(a);b.style.transform=`translate(-50%,-50%) translate3d(${Math.sin(a)*w*.33}px,${-c*h*.11}px,${(c-1)*195}px) scale(${.78+c*.22}) rotateY(${Math.sin(a)*-22}deg)`;b.style.opacity=.57+c*.43;b.style.zIndex=Math.round(60+c*45);b.style.pointerEvents='auto';b.tabIndex=i===current?0:-1;})}
- const watch=new ResizeObserver(position);watch.observe(stage);position();return()=>{watch.disconnect();destroy()};
+ const pause=make('button');pause.type='button';shell.querySelector('.nav').prepend(pause);const stop=demoMotion(stage,()=>{current=mod(current+1,items.length);position()},{button:pause,allowed:()=>!grid&&items.length>1&&!shell.querySelector('dialog')});
+ const watch=new ResizeObserver(position);watch.observe(stage);position();return()=>{watch.disconnect();stop();destroy()};
 }

@@ -39,3 +39,20 @@ export function viewer(shell,items,initial){
  close.addEventListener('click',()=>dlg.close());dlg.addEventListener('close',()=>dlg.remove(),{once:true});render();dlg.showModal();return dlg;
 }
 export function tiles(items,stage,fn){return items.map((x,i)=>{const b=make('button','tile');b.type='button';b.setAttribute('aria-label',x.title||`Image ${i+1}`);b.append(media(x));b.addEventListener('click',e=>fn(i,b,e));stage.append(b);return b})}
+// Start only while visible; hold on hover, focus, or interaction, and let visitors pause.
+export function demoMotion(stage,advance,{button,interval=4300,allowed=()=>true}={}){
+ const doc=stage.ownerDocument, win=doc.defaultView;
+ const preference=win.matchMedia('(prefers-reduced-motion: reduce)');
+ let inView=false,enabled=true,id,hold=0;
+ const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;reset()},{threshold:.18});
+ const guard=()=>inView&&enabled&&!preference.matches&&!doc.hidden;
+ const label=()=>{if(button){button.textContent=enabled?'Pause motion':'Resume motion';button.hidden=preference.matches;button.setAttribute('aria-label',button.textContent)}};
+ const reset=()=>{clearInterval(id);id=undefined;label();if(guard())id=setInterval(()=>{if(guard()&&performance.now()>hold&&!stage.matches(':hover,:focus-within')&&allowed())advance(1)},interval)};
+ const toggle=()=>{enabled=!enabled;reset()};
+ const pauseBriefly=()=>{hold=performance.now()+interval};
+ stage.addEventListener('pointerdown',pauseBriefly);
+ button?.addEventListener('click',toggle);
+ doc.addEventListener('visibilitychange',reset);preference.addEventListener('change',reset);
+ label();observer.observe(stage);
+ return ()=>{clearInterval(id);observer.disconnect();doc.removeEventListener('visibilitychange',reset);preference.removeEventListener('change',reset);stage.removeEventListener('pointerdown',pauseBriefly);button?.removeEventListener('click',toggle)};
+}

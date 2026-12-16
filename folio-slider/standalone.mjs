@@ -132,6 +132,52 @@ function tiles(items, stage, fn) {
     return b;
   });
 }
+function demoMotion(stage, advance, { button, interval = 4300, allowed = () => true } = {}) {
+  const doc = stage.ownerDocument, win = doc.defaultView;
+  const preference = win.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = false, enabled = true, id, hold = 0;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    reset();
+  }, { threshold: 0.18 });
+  const guard = () => inView && enabled && !preference.matches && !doc.hidden;
+  const label = () => {
+    if (button) {
+      button.textContent = enabled ? "Pause motion" : "Resume motion";
+      button.hidden = preference.matches;
+      button.setAttribute("aria-label", button.textContent);
+    }
+  };
+  const reset = () => {
+    clearInterval(id);
+    id = void 0;
+    label();
+    if (guard()) id = setInterval(() => {
+      if (guard() && performance.now() > hold && !stage.matches(":hover,:focus-within") && allowed()) advance(1);
+    }, interval);
+  };
+  const toggle = () => {
+    enabled = !enabled;
+    reset();
+  };
+  const pauseBriefly = () => {
+    hold = performance.now() + interval;
+  };
+  stage.addEventListener("pointerdown", pauseBriefly);
+  button?.addEventListener("click", toggle);
+  doc.addEventListener("visibilitychange", reset);
+  preference.addEventListener("change", reset);
+  label();
+  observer.observe(stage);
+  return () => {
+    clearInterval(id);
+    observer.disconnect();
+    doc.removeEventListener("visibilitychange", reset);
+    preference.removeEventListener("change", reset);
+    stage.removeEventListener("pointerdown", pauseBriefly);
+    button?.removeEventListener("click", toggle);
+  };
+}
 
 // folio-slider/index.js
 function mount(host, items = []) {
@@ -146,7 +192,7 @@ function mount(host, items = []) {
   shell.append(stage);
   if (!items.length) return destroy;
   const list = items.slice(0, 12);
-  let cur = 0, auto = false, timer;
+  let cur = 0;
   const mark = (i) => {
     cur = mod(i, list.length);
     cards.forEach((b, j) => {
@@ -173,17 +219,10 @@ function mount(host, items = []) {
   toggle.type = "button";
   toggle.style.cssText = "min-width:48px;border-radius:0;padding-inline:6px";
   shell.querySelector(".nav").prepend(toggle);
-  toggle.addEventListener("click", () => {
-    auto = !auto;
-    toggle.textContent = auto ? "Pause" : "Play";
-    clearInterval(timer);
-    if (auto) timer = setInterval(() => {
-      if (!stage.matches(":hover,:focus-within") && !shell.querySelector("dialog")) mark(cur + 1);
-    }, 2800);
-  });
+  const stop = demoMotion(stage, () => mark(cur + 1), { button: toggle, allowed: () => list.length > 1 && !shell.querySelector("dialog") });
   mark(0);
   return () => {
-    clearInterval(timer);
+    stop();
     destroy();
   };
 }

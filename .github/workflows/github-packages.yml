@@ -36,3 +36,41 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/publish-github-packages.py
+
+  release-card-update:
+    if: github.repository == 'brajesh31-dev/arcflow-media-gallery' && github.ref == 'refs/heads/main'
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish the verified 1.1.0 downloads once
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(python3 -c 'import json; print(json.load(open("packages/index.json"))["version"])')"
+          if [[ "$version" != 1.1.0 ]]; then
+            echo 'This release step is scoped to version 1.1.0.'
+            exit 0
+          fi
+          tag="v$version"
+          if gh release view "$tag" --json tagName,url >/dev/null 2>&1; then
+            echo 'Existing release was left unchanged.'
+            gh release view "$tag" --json tagName,url
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha' >/dev/null 2>&1; then
+            echo 'A tag already exists without the expected release; refusing to move or overwrite it.'
+            exit 1
+          fi
+          mapfile -t archives < <(python3 -c 'import json; print("\n".join("packages/"+r["archive"] for r in json.load(open("packages/index.json"))["packages"]))')
+          test "${#archives[@]}" -eq 19
+          gh release create "$tag" "${archives[@]}" packages/SHA256SUMS packages/index.json \
+            --target "$GITHUB_SHA" --title 'Arcflow Media Gallery v1.1.0' --notes-file CHANGELOG.md
+          gh release view "$tag" --json tagName,url,assets --jq '{tag: .tagName, url: .url, assets: (.assets | length)}'

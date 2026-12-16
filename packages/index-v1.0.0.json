@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "packages": [
+    {
+      "component": "arcflow-gallery",
+      "package": "@brajesh31-dev/arcflow-gallery",
+      "archive": "brajesh31-dev-arcflow-gallery-1.0.0.tgz",
+      "sha256": "96b18abb4821639d95aa3cc42b59d24d90c67a2b64762dab49eddb790d0b1f20",
+      "integrity": "sha512-y3MbjmWXVZKeCTRCEqRt+aYb4xBcTYQCrIkvPBtp5+flCJg6IeUuvodu5OOtNkCjhO/NNXIXaObHH/m7xgtrcA=="
+    },
+    {
+      "component": "folio-slider",
+      "package": "@brajesh31-dev/arcflow-folio-slider",
+      "archive": "brajesh31-dev-arcflow-folio-slider-1.0.0.tgz",
+      "sha256": "defd97e435b5a60c86dc70c4074e921342cdd80a983d85cedc91e917ec47813f",
+      "integrity": "sha512-s6CYjWSw9axevA0ryLxW7oEBjmlyJoL+JnmrFtHWEJV7zM3yYiNFfmUpZeJ749x5PxmKVu1fKJo3wnwHPSmUxA=="
+    },
+    {
+      "component": "flowing-gallery",
+      "package": "@brajesh31-dev/arcflow-flowing-gallery",
+      "archive": "brajesh31-dev-arcflow-flowing-gallery-1.0.0.tgz",
+      "sha256": "89f8a07e8c7f27035b9486465fde2a1c7c06b33774fcae1f6b9a2a966802f307",
+      "integrity": "sha512-giqynnQngNdduDndOxt+i4axj7eIrzzvlOURZ1QnNSOawSPXDAkUYiiyuZ9GHyrEYID/FPGBYk6oOrwIP+jttA=="
+    },
+    {
+      "component": "coverflow-slideshow",
+      "package": "@brajesh31-dev/arcflow-coverflow-slideshow",
+      "archive": "brajesh31-dev-arcflow-coverflow-slideshow-1.0.0.tgz",
+      "sha256": "7bab03d8cfa0a62394b207a05221ed7ba799c0e86b4719497349603cdef51e7c",
+      "integrity": "sha512-iCcH6aXJZ/sbgVsYmLUDpjAPSs0Rl3EIir9ppMXruwPc7dtOtpFKopYYWLwwnHnVjUIT1CFhqv/OECGmPSLDGA=="
+    },
+    {
+      "component": "motion-carousel",
+      "package": "@brajesh31-dev/arcflow-motion-carousel",
+      "archive": "brajesh31-dev-arcflow-motion-carousel-1.0.0.tgz",
+      "sha256": "46b07f57ad095ad6307f377b0c222ce51cd4a0edca683d255e2ca7fd2ef40cd7",
+      "integrity": "sha512-U4Feny/RSQFahtjM/BgZ3vtickVlCVv4g7zOxiQPprpPngvCKCdnbnf0ZdHtsQVtmGWpiwptP+/IMwuH5kyEpw=="
+    },
+    {
+      "component": "orbit-gallery",
+      "package": "@brajesh31-dev/arcflow-orbit-gallery",
+      "archive": "brajesh31-dev-arcflow-orbit-gallery-1.0.0.tgz",
+      "sha256": "d043e0d2f2377475dc7f1c63675387c2e4747060634c56a940fe65684f100c2e",
+      "integrity": "sha512-Ot/wI5hCnZ3Ht0RXzzcvlR0Nzd9ChU4pcrwX0JKfGwMMD0oori7DinrVnbwB1+eCCokd4/qO+Y24JU/ZcPtlFg=="
+    },
+    {
+      "component": "scale-carousel",
+      "package": "@brajesh31-dev/arcflow-scale-carousel",
+      "archive": "brajesh31-dev-arcflow-scale-carousel-1.0.0.tgz",
+      "sha256": "c934cde18f4565ec05a1bf9d1d844f97dde96cb033839d57e5a0b368f6d4b57a",
+      "integrity": "sha512-jBw2w9OFvnMpmRerDP4LGQ4Zflu9pu3idprO1HG7ccQOYeFgy49H+LYaknMmojuDcDFcC2ifCFWjsH57P3ku8w=="
+    },
+    {
+      "component": "glass-carousel",
+      "package": "@brajesh31-dev/arcflow-glass-carousel",
+      "archive": "brajesh31-dev-arcflow-glass-carousel-1.0.0.tgz",
+      "sha256": "d264d72715070b5b248537ca7047f51ecabc0afd1331eda9940e6ecdb45dd9f7",
+      "integrity": "sha512-Ix2vAapwjXYrCyONEifrNJ8h7g/iCbXd0cWw4PihAmkb83oW2/1s99kEgxcVpga7mIbi6DVb8nAiNJ6eyitY4A=="
+    },
+    {
+      "component": "liquid-carousel",
+      "package": "@brajesh31-dev/arcflow-liquid-carousel",
+      "archive": "brajesh31-dev-arcflow-liquid-carousel-1.0.0.tgz",
+      "sha256": "4d9e8de1f85e2aeeca3fd35ecadbae6a974d94c22d177cd732f65cc1b5ed5b7e",
+      "integrity": "sha512-dgWTsjpx4slQ4fqCuwVAppEQx4tojfNklKE9WrBArhev4046vIz5LDs90pBuT+oGkQ52RMO1igM4DfPBDpyTNg=="
+    },
+    {
+      "component": "media-carousel",
+      "package": "@brajesh31-dev/arcflow-media-carousel",
+      "archive": "brajesh31-dev-arcflow-media-carousel-1.0.0.tgz",
+      "sha256": "210cf1133fb54f7ede03a92e12d28b9a06ce25a7a4e54d153f4e052663e97cf7",
+      "integrity": "sha512-4xRhVgubI4j0hp3yF+SYgVDqWiNRbwDVS0iNFsxTakdpecCrENjiwDdEKFjMHeXypwQA0PoNGoRMHtTd1hY0/w=="
+    },
+    {
+      "component": "stamp-scrapbook",
+      "package": "@brajesh31-dev/arcflow-stamp-scrapbook",
+      "archive": "brajesh31-dev-arcflow-stamp-scrapbook-1.0.0.tgz",
+      "sha256": "617bd36e8f08bfba74bce6ba41fe0e927a5beac6b6b59a29427c093b33eaf7e0",
+      "integrity": "sha512-9rr5cq4KLmOHP4eW8/GVr0heT/V3ml8hJsOK0kJBaWzUk98EGnoQPik35fp1dFEP3/HzmKfUYJDhFc54QybWVQ=="
+    },
+    {
+      "component": "arc-flow-carousel",
+      "package": "@brajesh31-dev/arcflow-arc-flow-carousel",
+      "archive": "brajesh31-dev-arcflow-arc-flow-carousel-1.0.0.tgz",
+      "sha256": "0cd4853a74f53f6a8d83a03fb1690a9c3317cccc910583540d6775008a5cef87",
+      "integrity": "sha512-TwPv7l3yit+w7BEFAWscSaVQFB6PgOCNReOtrWec5wkt/Xpbvj+dtYz9TXJmit5hjTpNajPOFGHZ3Y5hgsv4Xw=="
+    },
+    {
+      "component": "image-corridor",
+      "package": "@brajesh31-dev/arcflow-image-corridor",
+      "archive": "brajesh31-dev-arcflow-image-corridor-1.0.0.tgz",
+      "sha256": "9c5c1e5b724ff2f1f1601418b6a47ac7ca2d0e4bbcad1174e6822483eff19272",
+      "integrity": "sha512-MsQgGsCc08hKYh5H++DdVZaXCkXW9hCgitQNwEEEgdc2jbXszN0dNZpeMvKBSL2KNKhq3LfLF890sX6CiQAXKA=="
+    },
+    {
+      "component": "orbit-carousel",
+      "package": "@brajesh31-dev/arcflow-orbit-carousel",
+      "archive": "brajesh31-dev-arcflow-orbit-carousel-1.0.0.tgz",
+      "sha256": "a7bfe675bce816247f89f130f0797e16d146f2396ea2875a2b897782b2fe5b24",
+      "integrity": "sha512-mV4+XFYrL0B6IRC/6Pp1WOevzaJWV3iTdTKxwhqXG30QdMYhA6BxoGdEUmrVUTb3Ni7IgEawXjgUXDDAXbfy5Q=="
+    },
+    {
+      "component": "stack-flow-carousel",
+      "package": "@brajesh31-dev/arcflow-stack-flow-carousel",
+      "archive": "brajesh31-dev-arcflow-stack-flow-carousel-1.0.0.tgz",
+      "sha256": "2e35ca7a5c2f6ead52ed69e5ad9ff22e890fc34ab2e94d7eda669cfc41ac65f9",
+      "integrity": "sha512-9jYxe6Z50cgJmz3sf919sknYYAY6dh7ajIxblN8qvTWnYEGePOKZKVfp4EdYGiUrd+edC/n/uHmE/5uk0a1g3g=="
+    },
+    {
+      "component": "slider-studio",
+      "package": "@brajesh31-dev/arcflow-slider-studio",
+      "archive": "brajesh31-dev-arcflow-slider-studio-1.0.0.tgz",
+      "sha256": "2b2e538efe53243a512980565227ee216b2ba6ea4dbdcc721c25fb631726f0db",
+      "integrity": "sha512-NVbSuu2PHD2cKp3FHfVVVid/m6WoMFdDPLb3OhBLMEIykmtmLJuxYKT76IupbS1ZxzyZMOoWJoJ5UQoz+Gks3Q=="
+    },
+    {
+      "component": "lumina-parallax",
+      "package": "@brajesh31-dev/arcflow-lumina-parallax",
+      "archive": "brajesh31-dev-arcflow-lumina-parallax-1.0.0.tgz",
+      "sha256": "428cd04d75a2a80a9d2d6d8c45206011219e8e0828c31feea129377c6bbc28dd",
+      "integrity": "sha512-9x/5VQpUPOF30aLQ+rj2ks/whZq2/FRcFZVVNSmnB+mHsVbzl4cHMv4dOcXWn1yYKSkgOG+vX5ngKhOz1QALGw=="
+    },
+    {
+      "component": "focus-slideshow",
+      "package": "@brajesh31-dev/arcflow-focus-slideshow",
+      "archive": "brajesh31-dev-arcflow-focus-slideshow-1.0.0.tgz",
+      "sha256": "fd25d111d5a0bc286ec55403f5d2c53d5ed35f165657038825b560fb4f6964cc",
+      "integrity": "sha512-wqqv0wXPbBhe5yGLJUhSMCMD+P+fhBgrIly3NCs6yH1P8ILD74q82U9ADK/0mZ0tBKFAQT3XLj70g+9rf2oGOQ=="
+    },
+    {
+      "component": "waveflow-carousel",
+      "package": "@brajesh31-dev/arcflow-waveflow-carousel",
+      "archive": "brajesh31-dev-arcflow-waveflow-carousel-1.0.0.tgz",
+      "sha256": "0d322201b859def6519da73ee283d34765a2ee4897655a95520796831b43dde4",
+      "integrity": "sha512-Q8XC/KFMPPZoor401Gtwy95bFJEKHD5U5XajPD/km5D2NtfgiLT9GfRv2yZRCQsNs6eMVxMoGGrbvRQJb2+uGQ=="
+    }
+  ]
+}
