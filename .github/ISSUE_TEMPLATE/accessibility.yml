@@ -1,0 +1,28 @@
+name: Accessibility report
+description: Report a keyboard, screen reader, contrast, or motion barrier.
+labels: []
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component and version
+      placeholder: Arcflow Media Gallery v1.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction and expected behavior
+      description: Describe the affected interaction and which browser or assistive technology you used. Do not include personal data.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Keyboard or focus
+        - Screen reader or accessible name
+        - Reduced motion or autoplay
+        - Color contrast or visibility
+        - Other
