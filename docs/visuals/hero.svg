@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title desc">
+<title id="title">Arcflow Media Gallery</title><desc id="desc">A mirrored ribbon passes through panels of lavender, indigo and warm orange.</desc>
+<rect width="1280" height="340" rx="28" fill="#18132d"/>
+<defs><clipPath id="r"><path d="M0 58Q640 205 1280 58v224Q640 135 0 282Z"/></clipPath><linearGradient id="g"><stop stop-color="#292b71"/><stop offset=".52" stop-color="#45388b"/><stop offset="1" stop-color="#3e2459"/></linearGradient></defs>
+<g clip-path="url(#r)"><path fill="url(#g)" d="M0 50h1280v240H0z"/><path d="M116 12h156v316H116z" fill="#e9b99a" opacity=".45"/><path d="M276 12h152v316H276z" fill="#8f8cdb" opacity=".45"/><path d="M852 12h151v316H852z" fill="#8f8cdb" opacity=".43"/><path d="M1007 12h156v316h-156z" fill="#eb8a7e" opacity=".52"/><path d="M272 5v330M427 5v330M852 5v330M1006 5v330" stroke="#f3eaff" opacity=".38" stroke-width="3"/></g>
+<rect x="400" y="94" width="480" height="152" rx="19" fill="#18132d"/>
+<text x="640" y="133" text-anchor="middle" fill="#c9b4ef" font-family="monospace" font-size="15" letter-spacing="5">MOVING FRAMES</text>
+<text x="640" y="184" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-weight="700" font-size="37">Arcflow Media Gallery</text>
+<text x="640" y="218" text-anchor="middle" fill="#ede7ff" font-family="system-ui, sans-serif" font-size="16">19 independent browser components</text>
+</svg>
