@@ -1,8 +1,21 @@
 # Arcflow Media Gallery
 
+![Arcflow Media Gallery: Moving Frames](docs/visuals/hero.svg)
+
+![MIT license](https://img.shields.io/badge/license-MIT-4f3b86) [![v1.1.0 release](https://img.shields.io/badge/release-v1.1.0-292047)](https://github.com/brajesh31-dev/arcflow-media-gallery/releases/tag/v1.1.0) [![Quality](https://github.com/brajesh31-dev/arcflow-media-gallery/actions/workflows/quality.yml/badge.svg)](https://github.com/brajesh31-dev/arcflow-media-gallery/actions/workflows/quality.yml)
+
 [Live card collection](https://brajesh31-dev.github.io/arcflow-media-gallery/collection.html) · [Full-screen flagship](https://brajesh31-dev.github.io/arcflow-media-gallery/) · [Install each component](INSTALL.md) · [Documentation](docs/README.md)
 
 Moving Frames is a collection of 19 independently playable browser components for photos and short films. The flagship opens with an orbit of contact prints, contracts to a small stack and unfolds into a continuous full-bleed arc. Refraction Studies and Alpine Field Notes are original generated sample collections. The short, silent films animate and cut between original stills.
+
+## Contents
+
+- [Play without installing](#play-without-installing)
+- [Inventory](#inventory)
+- [Install one component](#use-the-components-in-another-site)
+- [Starter and distribution](#starter-and-distribution)
+- [Development and verification](#development-and-verification)
+- [Support and maintenance](#support-and-maintenance)
 
 ## Play without installing
 
@@ -11,6 +24,8 @@ Moving Frames is a collection of 19 independently playable browser components fo
 - **index.html** and **collection.html** are the editable, module-based pages. Serve the folder over HTTP for those pages. The two standalone previews have their assets and modules embedded and work from a local file.
 
 The flagship supports drag, swipe, directional keys and image activation. To see its auxiliary controls, tab into the control row. The full-viewport showcase drifts continuously after the intro, with muted video playing inside the ribbon. The controls include pause and replay. Sound is opt-in, and the intro, auto flow and inline autoplay respect reduced-motion preferences. The individual studies have different interaction rules, listed in the cards and their folder documentation.
+
+![The full-width Arcflow card with its image ribbon and per-component install bar](docs/visuals/live-card.webp)
 
 ## Inventory
 
@@ -37,6 +52,10 @@ const cleanup = mount(document.querySelector('#demo'), [
 
 The common item fields are `id`, `title`, `alt`, `src` and optional `type`, `poster`, `category`, `detail` and `href`. For the flagship, assign the array to `.items` and use `.selectedIndex`, `.open(index)` or `.playIntro()`. The `arcflowchange` event carries the selected item and source of the change. Use `.loadItems(url)` with a same-origin or CORS-enabled JSON array. The demos run on local sample data, not a hosted content management service.
 
+## Starter and distribution
+
+[Create from the repository template](TEMPLATE.md), open the [minimal browser example](https://brajesh31-dev.github.io/arcflow-media-gallery/examples/minimal.html), or follow the [integration guide](docs/INTEGRATION.md). The [distribution guide](docs/DISTRIBUTION.md) distinguishes package-name installs, hosted registry copies, release downloads, and Git-tag-pinned CDN imports. See [TypeScript declarations](types/arcflow.d.ts) for the current public API contract.
+
 ## Development and verification
 
 - `node --test test/engine.test.mjs` checks geometry, wrapping, reduced-motion snapping, URL handling and the intro timing.
@@ -45,3 +64,8 @@ The common item fields are `id`, `title`, `alt`, `src` and optional `type`, `pos
 - Install, deploy or publish only from a reviewed revision. No registry or hosted release is required to try the preview.
 
 Original code is available under the accompanying MIT license. Original media was created for the demo and is not a copy of outside reference material.
+
+
+## Support and maintenance
+
+Maintained by Brajesh Kumar. Use the [discussion forum](https://github.com/brajesh31-dev/arcflow-media-gallery/discussions) for questions and gallery examples, the [bug form](https://github.com/brajesh31-dev/arcflow-media-gallery/issues/new/choose) for reproducible defects, and [Security](SECURITY.md) for private vulnerability reporting. Read [Contributing](CONTRIBUTING.md) before opening a change. [MIT](LICENSE) covers the original project code.
